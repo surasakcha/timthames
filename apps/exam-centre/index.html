@@ -132,7 +132,7 @@ h1,h2,h3{line-height:1.2;margin:0}
 .qfig{margin:.4rem 0 1rem;text-align:center}
 .qfig .fw{display:inline-block;max-width:100%}
 .qfig svg{max-width:100%;height:auto;display:block;margin:0 auto}
-.qfig figcaption{font-size:.84rem;font-weight:700;color:var(--ink-2);margin-top:.3rem}
+.qfig figcaption{font-size:.84rem;font-weight:400;color:var(--ink-2);margin-top:.3rem}
 .figzoom{cursor:zoom-in}
 .opts{display:grid;gap:.5rem;margin:1rem 0 .4rem}
 .opts.pics{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
@@ -554,7 +554,7 @@ function bodyHTML(p, q, lang) {
     switch (b.t) {
       case 'text': return `<p class="qt">${tx(b, lang)}</p>`;
       case 'box': return `<div class="qbox">${tx(b, lang)}</div>`;
-      case 'figure': n++; return figHTML(p, b.id, `${T.fig[cl]} ${q.no}${qFigs > 1 || true ? '.' + n : ''}`);
+      case 'figure': n++; return figHTML(p, b.id, `<b>${T.fig[cl]} ${q.no}.${n}</b>${b.cap ? ' ' + tx(b.cap, lang) : ''}`);
       case 'statements': return `<ul class="stmts">${b.items.map(it => `<li><span class="sl">${esc(it.label || '')}</span><span>${tx(it, lang)}</span></li>`).join('')}</ul>`;
       case 'table': {
         const h = b.head ? (lang === 'both' ? b.head.en.map((c, i) => ({en: c, th: b.head.th[i]})) : b.head[lang === 'th' ? 'th' : 'en'].map(c => c)) : null;

@@ -44,7 +44,13 @@ function loadPapers(dir) {
     const needFig = (fid, where) => {
       const f = join(dir, id, 'figs', fid + '.svg');
       if (!existsSync(f)) { E(`${where}: figure ${fid} has no figs/${fid}.svg`); return; }
-      const svg = readFileSync(f, 'utf8').replace(/<\?xml[^>]*>\s*/, '').trim();
+      // ids are made unique per paper and figure: several figures share one page (picture options,
+      // review, print), and a repeated id="clip1" would make every figure use the first one's clip
+      const ns = `${id}-${fid}-`.replace(/[^\w-]/g, '');
+      const svg = readFileSync(f, 'utf8').replace(/<\?xml[^>]*>\s*/, '').trim()
+        .replace(/\bid="([^"]+)"/g, (m, x) => `id="${ns}${x}"`)
+        .replace(/url\(#([^)]+)\)/g, (m, x) => `url(#${ns}${x})`)
+        .replace(/((?:xlink:)?href)="#([^"]+)"/g, (m, a, x) => `${a}="#${ns}${x}"`);
       if (!/^<svg[\s>]/.test(svg)) E(`figs/${fid}.svg is not an SVG`);
       if (/<script|on\w+=/i.test(svg)) E(`figs/${fid}.svg contains script`);
       for (const m of svg.matchAll(/href="(img\/[^"]+)"/g)) {
