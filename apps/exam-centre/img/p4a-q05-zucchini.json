@@ -1,0 +1,17 @@
+{
+ "file": "p4a-q05-zucchini.jpg",
+ "title": "Marrow pollen",
+ "author": "Алексей Кабанов",
+ "licence": "CC BY-SA 4.0",
+ "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+ "source": "Wikimedia Commons",
+ "page": "https://commons.wikimedia.org/wiki/File:Marrow_pollen.jpg",
+ "original": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Marrow_pollen.jpg",
+ "modified": "cropped, scaled to a common 2.5 px per µm (field 200 µm)",
+ "checkedByEye": "2026-12-06",
+ "size": [
+  500,
+  500
+ ],
+ "scaleBasis": "no scale bar; grain diameter taken as 106 µm (Alhomaidi et al. 2024, Microscopy Research and Technique: largest polar axis 106.3 µm for Cucurbita pepo; PalDat: very large, >100 µm)"
+}

@@ -1,0 +1,17 @@
+{
+ "file": "p4a-q05-violet.jpg",
+ "title": "Viola odorata Pollen 400x",
+ "author": "Wanderfee11",
+ "licence": "CC BY-SA 4.0",
+ "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+ "source": "Wikimedia Commons",
+ "page": "https://commons.wikimedia.org/wiki/File:Viola_odorata_Pollen_400x.jpg",
+ "original": "https://upload.wikimedia.org/wikipedia/commons/9/94/Viola_odorata_Pollen_400x.jpg",
+ "modified": "scaled to a common 2.5 px per µm (field 200 µm), plain background of matching colour added round the photo",
+ "checkedByEye": "2026-12-06",
+ "size": [
+  500,
+  500
+ ],
+ "scaleBasis": "no scale bar; grain long axis taken as 30 µm (PalDat, Viola odorata: pollen 26-30 µm)"
+}

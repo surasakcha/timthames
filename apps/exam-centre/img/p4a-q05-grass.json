@@ -1,0 +1,17 @@
+{
+ "file": "p4a-q05-grass.jpg",
+ "title": "Poaceae Pollen Grain",
+ "author": "Xiao-Yan Song, Yi-Feng Yao, Wu-De Yang (PLoS ONE 7(11): e49545, 2012)",
+ "licence": "CC BY-SA 4.0",
+ "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+ "source": "Wikimedia Commons",
+ "page": "https://commons.wikimedia.org/wiki/File:Poaceae_Pollen_Grain.jpg",
+ "original": "https://upload.wikimedia.org/wikipedia/commons/4/42/Poaceae_Pollen_Grain.jpg",
+ "modified": "cropped, scaled to a common 2.5 px per µm (field 200 µm), plain background of matching colour added round the photo, printed figure number and scale bar covered",
+ "checkedByEye": "2026-12-06",
+ "size": [
+  500,
+  500
+ ],
+ "scaleBasis": "the photo's own 20 µm scale bar (238 px at 960 px width)"
+}
