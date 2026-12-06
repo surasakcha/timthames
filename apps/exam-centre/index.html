@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Science Examinations</title>
+<meta name="theme-color" content="#1f3a5f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Examinations">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" href="/icons/favicon-64.png" sizes="64x64">
+<style>
+@font-face{font-family:Sarabun;font-weight:400;font-display:swap;src:url(fonts/sarabun-thai-400-normal.woff2) format("woff2");unicode-range:U+0E00-0E7F,U+200C-200D,U+25CC}
+@font-face{font-family:Sarabun;font-weight:700;font-display:swap;src:url(fonts/sarabun-thai-700-normal.woff2) format("woff2");unicode-range:U+0E00-0E7F,U+200C-200D,U+25CC}
+@font-face{font-family:Sarabun;font-weight:400;font-display:swap;src:url(fonts/sarabun-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:Sarabun;font-weight:700;font-display:swap;src:url(fonts/sarabun-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+:root{
+  --page:#e8ebee; --paper:#ffffff; --ink:#141414; --ink-2:#4b5158; --ink-3:#757b82;
+  --rule:#c3c9cf; --rule-2:#e2e6ea; --tint:#f4f6f8;
+  --navy:#1f3a5f; --navy-2:#2b4f7e; --navy-t:#eaf0f7;
+  --ok:#1d6b3a; --ok-t:#e4f1e8; --bad:#a3242a; --bad-t:#f8e5e6; --flag:#9a6206; --flag-t:#fbf0da;
+  --sans:Arial,Helvetica,Sarabun,"Noto Sans Thai",sans-serif;
+  --thai:Sarabun,"Noto Sans Thai",Thonburi,Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",Sarabun,serif;
+  font-size:18px; color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font-family:var(--sans);line-height:1.5;min-height:100vh;
+  -webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body.lang-th{font-family:var(--thai);line-height:1.65}
+.th,:lang(th){font-family:var(--thai)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--navy-2);outline-offset:2px}
+.hidden{display:none!important}
+.wrap{max-width:900px;margin:0 auto;padding:1.2rem 1rem 4rem}
+.sheet{background:var(--paper);border:1px solid var(--rule);box-shadow:0 1px 3px rgba(0,0,0,.06);padding:2rem 2.2rem;margin-bottom:1.2rem}
+@media (max-width:600px){.wrap{padding:.6rem .5rem 4rem}.sheet{padding:1.2rem 1rem}}
+
+/* ---------- brand ---------- */
+.brand{display:flex;align-items:center;gap:.7rem;color:var(--navy)}
+.brand svg{flex:none}
+.brand .bn{font-family:var(--serif);font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;line-height:1.1}
+.brand .bs{font-family:var(--serif);font-size:.82rem;color:var(--ink-2);letter-spacing:.04em}
+.rule{border:0;border-top:1px solid var(--rule);margin:1.2rem 0}
+.rule.ink{border-top:2px solid var(--ink)}
+h1,h2,h3{line-height:1.2;margin:0}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);font-weight:700}
+.muted{color:var(--ink-2)}
+.small{font-size:.86rem}
+
+/* ---------- buttons and forms ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:46px;padding:.55rem 1.15rem;
+  border-radius:6px;border:1.5px solid var(--navy);background:var(--navy);color:#fff;font-weight:700;font-size:.95rem;text-decoration:none}
+.btn:hover{background:var(--navy-2)}
+.btn.ghost{background:#fff;color:var(--navy)}
+.btn.ghost:hover{background:var(--navy-t)}
+.btn.quiet{background:transparent;border-color:transparent;color:var(--navy);padding-left:.6rem;padding-right:.6rem}
+.btn.danger{background:#fff;border-color:var(--bad);color:var(--bad)}
+.btn.danger.solid{background:var(--bad);color:#fff}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.sm{min-height:38px;padding:.35rem .8rem;font-size:.88rem}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.row.end{justify-content:flex-end}
+.row.between{justify-content:space-between}
+.field{display:grid;gap:.3rem;margin:.9rem 0}
+.field label,.flabel{font-weight:700;font-size:.9rem}
+.input{width:100%;min-height:46px;border:1.5px solid var(--rule);border-radius:6px;padding:.5rem .7rem;background:#fff;font-size:1rem}
+.input:focus{border-color:var(--navy-2);outline:none;box-shadow:0 0 0 3px var(--navy-t)}
+.seg{display:inline-flex;border:1.5px solid var(--navy);border-radius:6px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:#fff;color:var(--navy);padding:.45rem .85rem;min-height:40px;font-weight:700;font-size:.88rem;border-right:1px solid var(--rule)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.field .seg{justify-self:start}
+.err{color:var(--bad);font-weight:700;font-size:.9rem;min-height:1.3em}
+.note{background:var(--tint);border-left:4px solid var(--navy);padding:.7rem .9rem;font-size:.92rem;margin:1rem 0}
+.note.warn{border-left-color:var(--flag);background:var(--flag-t)}
+
+/* ---------- cover page ---------- */
+.cover-head{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:end}
+.cover-head .subj{font-size:2rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.cover-head .lvl{font-size:1.05rem;color:var(--ink-2);margin-top:.2rem}
+.cover-head .code{text-align:right;font-weight:700;font-size:1.1rem}
+.cover-head .dur{text-align:right;color:var(--ink-2)}
+.cbox{border:1.5px solid var(--ink);padding:.9rem 1.1rem;margin:1rem 0}
+.cbox h3{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem}
+.cbox ul{margin:.2rem 0 0;padding-left:1.15rem}
+.cbox li{margin:.25rem 0}
+.namebox{display:grid;grid-template-columns:auto 1fr;gap:.7rem;align-items:center;border:1.5px solid var(--ink);padding:.6rem .9rem;margin:1rem 0}
+.namebox b{white-space:nowrap}
+.namebox input{border:0;border-bottom:1.5px dotted var(--ink-3);border-radius:0;min-height:38px;padding:.2rem .1rem;font-size:1.05rem;background:transparent;width:100%}
+.namebox input:focus{outline:none;border-bottom-color:var(--navy)}
+
+/* ---------- exam bar ---------- */
+.xbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--rule);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.xbar-in{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:.7rem;padding:.45rem 1rem;min-height:58px}
+.xbar .pc{font-weight:700;color:var(--navy);white-space:nowrap}
+.xbar .prog{color:var(--ink-2);font-size:.9rem;white-space:nowrap}
+.xbar .sp{flex:1}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.05rem;padding:.25rem .6rem;border:1.5px solid var(--rule);border-radius:6px;white-space:nowrap}
+.timer.low{border-color:var(--flag);color:var(--flag);background:var(--flag-t)}
+.timer.out{border-color:var(--bad);color:var(--bad);background:var(--bad-t)}
+.langsel{display:none;min-height:38px;border:1.5px solid var(--navy);border-radius:6px;background:#fff;color:var(--navy);font-weight:700;font-size:.85rem;padding:0 .4rem}
+.pbar{height:3px;background:var(--rule-2)}
+.pbar i{display:block;height:100%;background:var(--navy);transition:width .2s}
+@media (max-width:700px){.xbar-in{padding:.4rem .5rem;gap:.4rem}.xbar .prog{display:none}.xbar .seg{display:none}.xbar .langsel{display:block}
+  .xbar #nav{padding:.3rem .7rem;font-size:1.1rem}.xbar .navt{display:none}.qfoot{justify-content:flex-start}.qfoot .row{width:100%;justify-content:flex-end}
+  .pcard{grid-template-columns:auto minmax(0,1fr)}.pcard .pr{grid-column:2;text-align:left}
+  .tabs button{padding:.6rem .55rem;font-size:.9rem}.ctop .brand .bn{font-size:.92rem}}
+
+/* ---------- question ---------- */
+.q{display:grid;grid-template-columns:2.4rem minmax(0,1fr) 2.4rem;gap:.2rem .6rem}
+.q .qn{font-weight:700;font-size:1.2rem;line-height:1.35}
+.q .qm{font-weight:700;align-self:end;text-align:right;color:var(--ink-2);font-size:.9rem}
+.q .qc{min-width:0}
+@media (max-width:600px){.q{grid-template-columns:2rem minmax(0,1fr)}.q .qm{grid-column:2;justify-self:end}}
+.qt{margin:0 0 .7rem;font-size:1.05rem}
+.sec{display:block;color:var(--ink-2);font-size:.9em;margin-top:.15rem;font-family:var(--thai);line-height:1.6}
+.qbox{border:1.5px solid var(--ink);border-radius:3px;padding:.75rem 1rem;margin:.2rem 0 .9rem;font-size:1rem}
+.qtable{border-collapse:collapse;margin:.3rem 0 .9rem;font-size:.95rem;max-width:100%}
+.qtable-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.qtable th,.qtable td{border:1.2px solid var(--ink);padding:.4rem .65rem;text-align:center;vertical-align:middle}
+.qtable th{background:var(--tint);font-weight:700}
+.qtable td:first-child{text-align:left}
+.stmts{list-style:none;margin:.2rem 0 .9rem;padding:0}
+.stmts li{display:grid;grid-template-columns:1.8rem minmax(0,1fr);gap:.3rem;margin:.3rem 0}
+.stmts .sl{font-weight:700}
+.qfig{margin:.4rem 0 1rem;text-align:center}
+.qfig .fw{display:inline-block;max-width:100%}
+.qfig svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.qfig figcaption{font-size:.84rem;font-weight:700;color:var(--ink-2);margin-top:.3rem}
+.figzoom{cursor:zoom-in}
+.opts{display:grid;gap:.5rem;margin:1rem 0 .4rem}
+.opts.pics{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.opt{display:grid;grid-template-columns:1.35rem 1.7rem minmax(0,1fr);gap:.55rem;align-items:start;text-align:left;width:100%;
+  background:#fff;border:1.5px solid var(--rule);border-radius:6px;padding:.7rem .85rem;min-height:50px;font-size:1rem;line-height:1.45}
+.opt:hover{border-color:var(--ink-3)}
+.opt .bx{width:1.25rem;height:1.25rem;border:2px solid var(--ink);border-radius:3px;margin-top:.12rem;display:grid;place-items:center;background:#fff}
+.opt .on{font-weight:700;font-size:1.1rem;line-height:1.3}
+.opt .ot{min-width:0}
+.opt .ofig svg{max-width:100%;height:auto;display:block}
+.opts.pics .opt{grid-template-columns:1.35rem 1.7rem minmax(0,1fr)}
+.opts.pics .opt .ot{grid-column:1/-1}
+.opts.pics .opt .qfig{background:#fff;border:1px solid var(--rule-2);border-radius:4px;padding:6px;margin:.3rem 0 0}
+.opt[aria-pressed="true"]{border-color:var(--navy);background:var(--navy-t)}
+.opt[aria-pressed="true"] .bx{background:var(--navy);border-color:var(--navy)}
+.opt[aria-pressed="true"] .bx::after{content:"";width:.38rem;height:.7rem;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.opt.lock{cursor:default}
+.opt.key{border-color:var(--ok);background:var(--ok-t)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-t)}
+.opt .mk{grid-column:3;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.opt.key .mk{color:var(--ok)} .opt.wrong .mk{color:var(--bad)}
+.qfoot{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;margin-top:1.3rem;padding-top:1rem;border-top:1px solid var(--rule-2)}
+.flagbtn[aria-pressed="true"]{background:var(--flag-t);border-color:var(--flag);color:var(--flag)}
+.fb{border:1.5px solid var(--rule);border-radius:6px;padding:.9rem 1rem;margin-top:1rem;background:#fff}
+.fb.ok{border-color:var(--ok)} .fb.bad{border-color:var(--bad)}
+.fb h4{margin:0 0 .35rem;font-size:1rem}
+.fb.ok h4{color:var(--ok)} .fb.bad h4{color:var(--bad)}
+.fb p{margin:.35rem 0}
+.further{margin-top:.7rem;border-top:1px dashed var(--rule);padding-top:.6rem}
+.further b{color:var(--navy)}
+.exnote{margin-top:.6rem;font-size:.86rem;color:var(--flag);background:var(--flag-t);padding:.45rem .6rem;border-radius:4px}
+
+/* ---------- navigator ---------- */
+.scrim{position:fixed;inset:0;background:rgba(10,20,30,.38);z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,92vw);background:#fff;z-index:41;box-shadow:-4px 0 18px rgba(0,0,0,.15);
+  display:flex;flex-direction:column;padding:1rem 1.1rem}
+.drawer h2{font-size:1.1rem}
+.navgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem;margin:1rem 0;overflow:auto}
+.nq{position:relative;min-height:48px;border:1.5px solid var(--rule);border-radius:6px;background:#fff;font-weight:700}
+.nq.ans{background:var(--navy);border-color:var(--navy);color:#fff}
+.nq.cur{outline:3px solid var(--navy-2);outline-offset:1px}
+.nq.flg::after{content:"";position:absolute;top:3px;right:3px;width:0;height:0;border-left:10px solid transparent;border-top:10px solid var(--flag)}
+.nq.okq{background:var(--ok-t);border-color:var(--ok);color:var(--ok)}
+.nq.badq{background:var(--bad-t);border-color:var(--bad);color:var(--bad)}
+.legend{display:flex;flex-wrap:wrap;gap:.8rem;font-size:.82rem;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:.35rem}
+.legend i{display:inline-block;width:14px;height:14px;border:1.5px solid var(--rule);border-radius:3px}
+.legend i.a{background:var(--navy);border-color:var(--navy)}
+.legend i.f{border-color:var(--flag);background:var(--flag-t)}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:1rem;background:rgba(10,20,30,.45)}
+.modal .mbox{background:#fff;max-width:480px;width:100%;border-radius:8px;padding:1.4rem 1.4rem 1.1rem;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.modal h2{font-size:1.2rem;margin-bottom:.5rem}
+.zoom{position:fixed;inset:0;z-index:70;background:#fff;display:flex;flex-direction:column}
+.zoom .zb{display:flex;justify-content:flex-end;padding:.6rem;border-bottom:1px solid var(--rule)}
+.zoom .zc{flex:1;overflow:auto;display:grid;place-items:center;padding:1rem}
+.zoom .zc svg{width:min(100%,1100px);height:auto;max-height:calc(100vh - 90px)}
+.toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:80;background:var(--ink);color:#fff;padding:.6rem 1rem;border-radius:6px;font-size:.92rem;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+
+/* ---------- console ---------- */
+.ctop{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;margin-bottom:.8rem}
+.tabs{display:flex;gap:.2rem;border-bottom:2px solid var(--rule);margin:0 0 1.2rem;overflow-x:auto}
+.tabs button{border:0;background:transparent;padding:.7rem .9rem;font-weight:700;color:var(--ink-2);border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--navy)}
+.pgrp{margin:1.1rem 0 .4rem}
+.pgrp h3{font-size:1rem}
+.pcards{display:grid;gap:.6rem;margin-top:.6rem}
+.pcard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.9rem;align-items:center;text-align:left;width:100%;
+  border:1.5px solid var(--rule);border-radius:8px;background:#fff;padding:.8rem 1rem}
+.pcard[aria-pressed="true"]{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy-t)}
+.pcard .pcode{font-weight:700;font-size:1.2rem;color:var(--navy);width:3.2rem;height:3.2rem;display:grid;place-items:center;border:1.5px solid var(--navy);border-radius:6px}
+.pcard .pt{font-weight:700}
+.pcard .pd{font-size:.86rem;color:var(--ink-2)}
+.pcard .pr{text-align:right;font-size:.86rem;color:var(--ink-2)}
+.sbar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:.4rem;background:var(--rule-2);max-width:340px}
+.sbar i{display:block;height:100%}
+.optgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.2rem 1.4rem}
+.status{border:1.5px solid var(--navy);border-radius:8px;padding:.8rem 1rem;background:var(--navy-t)}
+.status.idle{border-color:var(--rule);background:var(--tint)}
+table.data{width:100%;border-collapse:collapse;font-size:.92rem}
+table.data th,table.data td{border-bottom:1px solid var(--rule-2);padding:.55rem .5rem;text-align:left;vertical-align:middle}
+table.data th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+table.data tr.click{cursor:pointer}
+table.data tr.click:hover td{background:var(--tint)}
+.meter{height:10px;background:var(--rule-2);border-radius:5px;overflow:hidden;min-width:90px}
+.meter i{display:block;height:100%;background:var(--navy)}
+.score-big{font-size:2.6rem;font-weight:700;line-height:1}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1rem;font-size:.95rem}
+.kv dt{color:var(--ink-2)} .kv dd{margin:0;font-weight:700}
+.legend-strand{display:flex;flex-wrap:wrap;gap:.7rem;font-size:.8rem;color:var(--ink-2);margin-top:.3rem}
+.legend-strand i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:.25rem;vertical-align:-1px}
+.lockcard{max-width:520px;margin:8vh auto 0}
+
+/* ---------- print ---------- */
+#print{display:none}
+@media print{
+  @page{size:A4;margin:16mm 15mm}
+  body{background:#fff}
+  body>*:not(#print){display:none!important}
+  #print{display:block;font-size:11.5pt}
+  #print .pq{break-inside:avoid;margin:0 0 7mm}
+  #print .opt{border:0;padding:.15rem 0;min-height:0}
+  #print .opt .bx{width:.9rem;height:.9rem}
+  #print .phead{border-bottom:2px solid #000;margin-bottom:6mm;padding-bottom:3mm}
+  #print .pbreak{break-before:page}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="print"></div>
+<noscript><p style="padding:2rem">This page needs JavaScript.</p></noscript>
+<script>
+'use strict';
+/* =====================================================================
+   SCIENCE EXAMINATIONS: unlisted, invigilated exam room.
+
+   The papers live only in vault.json, encrypted (AES-GCM, key from the
+   access code by PBKDF2-SHA-256). Nothing readable is published: the page
+   asks for the access code once per device, keeps the derived key in this
+   device's storage, and decrypts in memory.
+
+   Two people use it:
+     candidate   sees only the paper an invigilator has set; never sees an
+                 answer key unless the invigilator allows the marked script;
+     invigilator a PIN-protected console: set a paper (mode, timer,
+                 language, what the candidate sees afterwards), read every
+                 marked script, the topic report, and print papers.
+
+   Storage (shared origin, so namespaced, written and read back):
+     examCentre.v1      settings, PIN hash, the set paper, the sitting in
+                        progress, every result — never thrown away;
+     examCentre.key.v1  the derived vault key for this device.
+   ===================================================================== */
+
+const KEY = 'examCentre.v1', KKEY = 'examCentre.key.v1';
+const VAULT_URL = 'vault.json';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const app = $('#app');
+
+/* ---------------- labels ---------------- */
+const TOPICS = {
+  'bio.plants':        {en: 'Plants', th: 'พืช', strand: 'bio'},
+  'bio.animals':       {en: 'Animals', th: 'สัตว์', strand: 'bio'},
+  'bio.classification':{en: 'Classification', th: 'การจำแนกสิ่งมีชีวิต', strand: 'bio'},
+  'bio.body':          {en: 'Human body and health', th: 'ร่างกายมนุษย์และสุขภาพ', strand: 'bio'},
+  'bio.ecology':       {en: 'Ecology and environment', th: 'ระบบนิเวศและสิ่งแวดล้อม', strand: 'bio'},
+  'chem.materials':    {en: 'Materials and matter', th: 'วัสดุและสสาร', strand: 'chem'},
+  'phys.forces':       {en: 'Forces, motion and magnets', th: 'แรง การเคลื่อนที่ และแม่เหล็ก', strand: 'phys'},
+  'phys.energy':       {en: 'Light, sound, heat and electricity', th: 'แสง เสียง ความร้อน และไฟฟ้า', strand: 'phys'},
+  'earth.weather':     {en: 'Air, water and weather', th: 'อากาศ น้ำ และลมฟ้าอากาศ', strand: 'earth'},
+  'earth.space':       {en: 'Earth and space', th: 'โลกและอวกาศ', strand: 'earth'},
+  'earth.geology':     {en: 'Rocks, soil and landforms', th: 'หิน ดิน และธรณีสัณฐาน', strand: 'earth'},
+  'method':            {en: 'Scientific enquiry', th: 'ทักษะกระบวนการทางวิทยาศาสตร์', strand: 'method'}
+};
+const STRANDS = {
+  bio:    {en: 'Biology', th: 'ชีววิทยา', color: '#2e7d5b'},
+  chem:   {en: 'Chemistry', th: 'เคมี', color: '#8a5a9e'},
+  phys:   {en: 'Physics', th: 'ฟิสิกส์', color: '#2b5f9e'},
+  earth:  {en: 'Earth and space', th: 'โลกและอวกาศ', color: '#b07a1e'},
+  method: {en: 'Scientific enquiry', th: 'ทักษะกระบวนการ', color: '#6b7178'}
+};
+const T = {
+  title:      {en: 'Science Examinations', th: 'การสอบวิทยาศาสตร์'},
+  noPaper:    {en: 'No examination has been set.', th: 'ยังไม่มีการสอบที่กำหนดไว้'},
+  noPaper2:   {en: 'Please speak to your invigilator.', th: 'โปรดติดต่อผู้คุมสอบ'},
+  setForYou:  {en: 'Examination set for you', th: 'การสอบที่กำหนดให้'},
+  begin:      {en: 'Begin examination', th: 'เริ่มทำข้อสอบ'},
+  beginP:     {en: 'Begin practice', th: 'เริ่มฝึกทำ'},
+  open:       {en: 'Open paper', th: 'เปิดข้อสอบ'},
+  resume:     {en: 'Resume', th: 'ทำต่อ'},
+  inProgress: {en: 'Examination in progress', th: 'กำลังสอบ'},
+  science:    {en: 'Science', th: 'วิทยาศาสตร์'},
+  primary:    {en: 'Primary', th: 'ประถมศึกษาปีที่'},
+  paper:      {en: 'Paper', th: 'ชุด'},
+  practice:   {en: 'Practice', th: 'ฝึกทำ'},
+  untimed:    {en: 'Untimed', th: 'ไม่จำกัดเวลา'},
+  candidate:  {en: 'Candidate name', th: 'ชื่อผู้เข้าสอบ'},
+  instr:      {en: 'Instructions', th: 'คำชี้แจง'},
+  info:       {en: 'Information', th: 'ข้อมูลการสอบ'},
+  question:   {en: 'Question', th: 'ข้อ'},
+  of:         {en: 'of', th: 'จาก'},
+  prev:       {en: 'Previous', th: 'ก่อนหน้า'},
+  next:       {en: 'Next', th: 'ถัดไป'},
+  flag:       {en: 'Flag for review', th: 'ทำเครื่องหมายไว้ทบทวน'},
+  flagged:    {en: 'Flagged', th: 'ทำเครื่องหมายไว้'},
+  questions:  {en: 'Questions', th: 'ข้อสอบ'},
+  reviewSub:  {en: 'Review and submit', th: 'ตรวจทานและส่ง'},
+  answered:   {en: 'Answered', th: 'ตอบแล้ว'},
+  notAns:     {en: 'Not answered', th: 'ยังไม่ได้ตอบ'},
+  current:    {en: 'Current', th: 'ข้อปัจจุบัน'},
+  submit:     {en: 'Submit paper', th: 'ส่งข้อสอบ'},
+  back:       {en: 'Return to questions', th: 'กลับไปทำข้อสอบ'},
+  confirmSub: {en: 'Submit your paper?', th: 'ยืนยันการส่งข้อสอบ'},
+  confirmTxt: {en: 'Once you submit, you cannot change any answer.', th: 'เมื่อส่งแล้วจะแก้ไขคำตอบไม่ได้อีก'},
+  cancel:     {en: 'Cancel', th: 'ยกเลิก'},
+  timeLeft:   {en: 'Time remaining', th: 'เวลาที่เหลือ'},
+  fiveMin:    {en: 'Five minutes remaining.', th: 'เหลือเวลาอีก 5 นาที'},
+  timeUp:     {en: 'Time is up. Your paper has been submitted.', th: 'หมดเวลา ระบบส่งข้อสอบให้แล้ว'},
+  check:      {en: 'Check answer', th: 'ตรวจคำตอบ'},
+  correct:    {en: 'Correct', th: 'ถูกต้อง'},
+  incorrect:  {en: 'Not correct', th: 'ไม่ถูกต้อง'},
+  keyIs:      {en: 'Correct answer', th: 'คำตอบที่ถูกต้อง'},
+  yours:      {en: 'Your answer', th: 'คำตอบของคุณ'},
+  none:       {en: 'none', th: 'ไม่ได้ตอบ'},
+  why:        {en: 'Explanation', th: 'คำอธิบาย'},
+  further:    {en: 'Going further', th: 'ต่อยอดสู่โอลิมปิก'},
+  selectAll:  {en: 'Select every correct option.', th: 'เลือกทุกตัวเลือกที่ถูกต้อง'},
+  submitted:  {en: 'Paper submitted', th: 'ส่งข้อสอบเรียบร้อยแล้ว'},
+  timeUsed:   {en: 'Time used', th: 'เวลาที่ใช้'},
+  willShare:  {en: 'Your invigilator will share your results with you.', th: 'ผู้คุมสอบจะแจ้งผลการสอบให้ทราบ'},
+  score:      {en: 'Score', th: 'คะแนน'},
+  reviewMine: {en: 'Review my answers', th: 'ดูการตรวจข้อสอบ'},
+  done:       {en: 'Done', th: 'เสร็จสิ้น'},
+  fig:        {en: 'Fig.', th: 'รูป'},
+  key:        {en: 'correct', th: 'ถูก'},
+  wrongPick:  {en: 'not correct', th: 'ผิด'},
+  finish:     {en: 'Finish practice', th: 'จบการฝึก'},
+  markedScr:  {en: 'Marked script', th: 'ผลการตรวจข้อสอบ'},
+  invig:      {en: 'Invigilator', th: 'ผู้คุมสอบ'}
+};
+const GEN_INSTR = {
+  en: ['Answer all questions.', 'Each question has five options, ① to ⑤. One or more of them may be correct.',
+       'Tap an option to select it; tap it again to clear it. Select every correct option.',
+       'Use Flag for review to mark a question you want to come back to. The Questions button shows every question.',
+       'You may change any answer until you submit the paper.'],
+  th: ['ตอบคำถามทุกข้อ', 'แต่ละข้อมีตัวเลือก 5 ตัวเลือก ① ถึง ⑤ อาจมีคำตอบที่ถูกต้องมากกว่า 1 คำตอบ',
+       'แตะตัวเลือกเพื่อเลือก แตะซ้ำเพื่อยกเลิก เลือกทุกตัวเลือกที่ถูกต้อง',
+       'ใช้ปุ่ม “ทำเครื่องหมายไว้ทบทวน” เพื่อกลับมาดูภายหลัง ปุ่ม “ข้อสอบ” แสดงข้อสอบทุกข้อ',
+       'แก้ไขคำตอบได้จนกว่าจะส่งข้อสอบ']
+};
+const GEN_INFO = {
+  en: n => [`The total mark for this paper is ${n}.`, 'Each question is worth 1 mark.',
+            'A mark is given only when every correct option, and no incorrect option, is selected.'],
+  th: n => [`ข้อสอบชุดนี้มีคะแนนเต็ม ${n} คะแนน`, 'ข้อละ 1 คะแนน',
+            'จะได้คะแนนเมื่อเลือกตัวเลือกที่ถูกต้องครบทุกตัวและไม่เลือกตัวเลือกที่ผิด']
+};
+const CIRC = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧'];
+
+/* ---------------- state ---------------- */
+let S = load();
+let PAPERS = [], BYID = {};
+let consoleOpen = false;     // invigilator authenticated for this visit only
+let tick = null, lastTick = 0, saveCountdown = 0, warned5 = false;
+let toastTimer = null;
+
+function blank() {
+  return {v: 1, pin: null, centre: 'Home Examination Centre', candidate: '',
+          assignment: null, sitting: null, lastSubmitted: null, results: [], updatedAt: 0};
+}
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (s && s.v === 1) return Object.assign(blank(), s);
+  } catch (e) {}
+  return blank();
+}
+function writeKey(k, text) {
+  try { localStorage.setItem(k, text); return localStorage.getItem(k) === text; } catch (e) { return false; }
+}
+/* The site's apps share one storage allowance. Exam results are never given
+   up; when full, other apps' drawings (their *.art.v keys) go first. */
+function dropArtElsewhere() {
+  let freed = false;
+  try { for (const k of Object.keys(localStorage)) if (/\.art\.v\d+$/.test(k)) { localStorage.removeItem(k); freed = true; } } catch (e) {}
+  return freed;
+}
+let storageOK = true;
+function save() {
+  S.updatedAt = Date.now();
+  const body = JSON.stringify(S);
+  let ok = writeKey(KEY, body);
+  if (!ok && dropArtElsewhere()) ok = writeKey(KEY, body);
+  storageOK = ok;
+  return ok;
+}
+
+/* ---------------- helpers ---------------- */
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+function fmt(s) {
+  return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/__(.+?)__/g, '<u>$1</u>').replace(/\n/g, '<br>');
+}
+const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+function b64e(buf) { let s = ''; const a = new Uint8Array(buf); for (let i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); }
+const normPass = p => p.normalize('NFC').trim().toLowerCase().replace(/\s+/g, '-');
+function mmss(ms, withH = true) {
+  const t = Math.max(0, Math.round(ms / 1000)), h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s = t % 60;
+  const p = n => String(n).padStart(2, '0');
+  return withH || h ? `${h}:${p(m)}:${p(s)}` : `${p(m)}:${p(s)}`;
+}
+function minsText(ms) { const m = Math.round(ms / 60000); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`; }
+function dateText(t) { return new Date(t).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}) + ', ' + new Date(t).toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}); }
+function durText(min, lang) {
+  if (!min) return T.untimed[lang];
+  const h = Math.floor(min / 60), m = min % 60;
+  if (lang === 'th') return (h ? `${h} ชั่วโมง ` : '') + (m ? `${m} นาที` : '');
+  return (h ? `${h} hour${h > 1 ? 's' : ''} ` : '') + (m ? `${m} minutes` : '');
+}
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function toast(msg) {
+  let t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+  t.textContent = msg; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.remove(), 3200);
+}
+function modal(html, onOpen) {
+  const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = `<div class="mbox" role="dialog" aria-modal="true">${html}</div>`;
+  document.body.appendChild(m); if (onOpen) onOpen(m, () => m.remove()); return m;
+}
+const sameSet = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+const optText = (arr, lang) => arr && arr.length ? arr.slice().sort((a, b) => a - b).map(i => CIRC[i - 1]).join(' ') : T.none[lang];
+
+/* ---------------- crypto ---------------- */
+async function deriveVaultKey(pass, kdf) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(normPass(pass)), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name: 'PBKDF2', hash: kdf.hash, salt: b64d(kdf.salt), iterations: kdf.iter},
+    base, {name: 'AES-GCM', length: 256}, true, ['decrypt']);
+}
+async function decryptVault(key, v) {
+  const pt = await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64d(v.iv)}, key, b64d(v.ct));
+  let bytes = pt;
+  if (v.gz) {
+    if (typeof DecompressionStream === 'undefined') throw new Error('old-browser');
+    bytes = await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  }
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+let VAULT = null;
+async function fetchVault() {
+  if (VAULT) return VAULT;
+  const r = await fetch(VAULT_URL, {cache: 'no-cache'});
+  if (!r.ok) throw new Error('vault-missing');
+  VAULT = await r.json();
+  return VAULT;
+}
+function useBundle(bundle) {
+  PAPERS = bundle.papers || [];
+  BYID = Object.fromEntries(PAPERS.map(p => [p.id, p]));
+}
+async function openWithStoredKey() {
+  const raw = localStorage.getItem(KKEY);
+  if (!raw) return false;
+  const v = await fetchVault();
+  const key = await crypto.subtle.importKey('raw', b64d(raw), {name: 'AES-GCM'}, false, ['decrypt']);
+  useBundle(await decryptVault(key, v));
+  return true;
+}
+async function unlockWith(pass) {
+  const v = await fetchVault();
+  const key = await deriveVaultKey(pass, v.kdf);
+  useBundle(await decryptVault(key, v));   // throws on a wrong code (GCM tag check)
+  writeKey(KKEY, b64e(await crypto.subtle.exportKey('raw', key)));
+}
+async function pinHash(pin, salt) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({name: 'PBKDF2', hash: 'SHA-256', salt: b64d(salt), iterations: 120000}, base, 256);
+  return b64e(bits);
+}
+
+/* ---------------- language ---------------- */
+function candLang() {
+  if (S.sitting) return S.sitting.lang;
+  if (S.assignment) return S.assignment.lang;
+  return 'en';
+}
+const chromeLang = l => l === 'th' ? 'th' : 'en';
+function tx(o, lang) {               // a bilingual text object -> HTML in the reader's language(s)
+  if (!o) return '';
+  if (typeof o === 'string') return fmt(o);
+  if (lang === 'both') {
+    const en = o.en || '', th = o.th || '';
+    if (!th || th === en) return fmt(en || th);
+    return `${fmt(en)}<span class="sec" lang="th">${fmt(th)}</span>`;
+  }
+  return fmt(o[lang] || o.en || o.th || '');
+}
+function setBodyLang(lang) {
+  document.body.classList.toggle('lang-th', lang === 'th');
+  document.documentElement.lang = lang === 'th' ? 'th' : 'en';
+}
+function localizeFigures(root, lang) {
+  const l = lang === 'th' ? 'th' : 'en';
+  $$('svg [data-en]', root).forEach(e => { if (e.tagName.toLowerCase() !== 'title') e.textContent = e.getAttribute('data-' + l) || e.textContent; });
+  $$('svg title[data-en]', root).forEach(e => { e.textContent = e.getAttribute('data-' + l) || e.textContent; });
+}
+
+/* ---------------- paper helpers ---------------- */
+const paperOf = id => BYID[id];
+function paperLabel(p, lang = 'en') {
+  return lang === 'th' ? `${T.science.th} ${T.primary.th} ${p.grade} · ${T.paper.th} ${p.code}`
+                       : `Science · Primary ${p.grade} · Paper ${p.code}`;
+}
+function paperSource(p) { return `${p.series} ${p.yearBE} (${p.yearCE}) · Primary ${p.grade}`; }
+function strandCounts(p) {
+  const c = {bio: 0, chem: 0, phys: 0, earth: 0, method: 0};
+  p.questions.forEach(q => { const t = TOPICS[q.topic]; c[t ? t.strand : 'method']++; });
+  return c;
+}
+function strandBar(p) {
+  const c = strandCounts(p), n = p.questions.length;
+  return `<div class="sbar" aria-hidden="true">${Object.keys(STRANDS).map(k => c[k] ? `<i style="width:${c[k] / n * 100}%;background:${STRANDS[k].color}" title="${STRANDS[k].en}: ${c[k]}"></i>` : '').join('')}</div>`;
+}
+function markOf(q, sel) { return sameSet(sel || [], q.answer) ? 1 : 0; }
+function scoreSitting(p, answers) {
+  return p.questions.reduce((s, q) => s + markOf(q, answers[q.no] || []), 0);
+}
+
+/* ---------------- question rendering ---------------- */
+function figHTML(p, id, cap) {
+  const f = p.figures[id];
+  if (!f) return `<div class="note warn">Figure ${esc(id)} is missing.</div>`;
+  return `<figure class="qfig"><div class="fw figzoom" data-fig="${esc(id)}" role="button" tabindex="0" aria-label="Enlarge figure">${f.svg}</div>${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
+}
+function bodyHTML(p, q, lang) {
+  const cl = chromeLang(lang); let n = 0;
+  const qFigs = q.body.filter(b => b.t === 'figure').length;
+  return q.body.map(b => {
+    switch (b.t) {
+      case 'text': return `<p class="qt">${tx(b, lang)}</p>`;
+      case 'box': return `<div class="qbox">${tx(b, lang)}</div>`;
+      case 'figure': n++; return figHTML(p, b.id, `${T.fig[cl]} ${q.no}${qFigs > 1 || true ? '.' + n : ''}`);
+      case 'statements': return `<ul class="stmts">${b.items.map(it => `<li><span class="sl">${esc(it.label || '')}</span><span>${tx(it, lang)}</span></li>`).join('')}</ul>`;
+      case 'table': {
+        const h = b.head ? (lang === 'both' ? b.head.en.map((c, i) => ({en: c, th: b.head.th[i]})) : b.head[lang === 'th' ? 'th' : 'en'].map(c => c)) : null;
+        const cell = (c, tag) => `<${tag}>${typeof c === 'object' ? tx(c, lang) : fmt(c)}</${tag}>`;
+        const rows = b.rows.map(r => lang === 'both' ? r.en.map((c, i) => ({en: c, th: r.th[i]})) : r[lang === 'th' ? 'th' : 'en']);
+        return `<div class="qtable-wrap"><table class="qtable">${h ? `<thead><tr>${h.map(c => cell(c, 'th')).join('')}</tr></thead>` : ''}<tbody>${rows.map(r => `<tr>${r.map(c => cell(c, 'td')).join('')}</tr>`).join('')}</tbody></table></div>`;
+      }
+      default: return '';
+    }
+  }).join('');
+}
+/* mode: 'exam' (selectable) | 'practice' (selectable until checked) | 'script' (marked) | 'key' (answer key) | 'print' */
+function optsHTML(p, q, lang, mode, sel, locked) {
+  const cl = chromeLang(lang);
+  const pics = q.options.some(o => o.figure);
+  const selSet = sel || [];
+  return `<div class="opts${pics ? ' pics' : ''}" role="group">${q.options.map((o, i) => {
+    const k = i + 1, on = selSet.includes(k), isKey = q.answer.includes(k);
+    let cls = 'opt', mark = '';
+    if (mode === 'script' || mode === 'key' || (mode === 'practice' && locked)) {
+      cls += ' lock';
+      if (isKey) { cls += ' key'; mark = `<span class="mk">✓ ${T.key[cl]}</span>`; }
+      else if (on) { cls += ' wrong'; mark = `<span class="mk">✗ ${T.wrongPick[cl]}</span>`; }
+    }
+    const text = (o.th || o.en) ? `<span class="ot">${o.figure ? `<span class="ofig">${figHTML(p, o.figure, '')}</span>` : ''}${tx(o, lang)}</span>`
+                                : `<span class="ot"><span class="ofig">${o.figure ? figHTML(p, o.figure, '') : ''}</span></span>`;
+    const pressed = mode === 'key' ? false : on;
+    return `<button type="button" class="${cls}" data-o="${k}" aria-pressed="${pressed}"${mode === 'exam' || (mode === 'practice' && !locked) ? '' : ' tabindex="-1"'}>
+      <span class="bx" aria-hidden="true"></span><span class="on">${CIRC[i]}</span>${text}${mark}</button>`;
+  }).join('')}</div>`;
+}
+function explainHTML(q, lang, opts = {}) {
+  const cl = chromeLang(lang);
+  let h = `<p><b>${T.keyIs[cl]}:</b> ${optText(q.answer, cl)}</p>`;
+  if (q.why) h += `<p><b>${T.why[cl]}.</b> ${tx(q.why, lang)}</p>`;
+  if (q.further && opts.further !== false) h += `<div class="further"><b>${T.further[cl]}.</b> ${tx(q.further, lang)}</div>`;
+  if (opts.notes && q.notes && q.confidence && q.confidence !== 'high') h += `<div class="exnote"><b>Examiner's note (${esc(q.confidence)} confidence):</b> ${esc(q.notes)}</div>`;
+  return h;
+}
+
+/* ---------------- figures: tap to enlarge ---------------- */
+document.addEventListener('click', e => {
+  const z = e.target.closest('.figzoom');
+  if (!z || z.closest('.opt') || z.closest('#print')) return;
+  const lang = document.body.dataset.figlang || 'en';
+  const box = document.createElement('div'); box.className = 'zoom';
+  box.innerHTML = `<div class="zb"><button class="btn ghost sm" type="button">Close ✕</button></div><div class="zc">${z.innerHTML}</div>`;
+  document.body.appendChild(box); localizeFigures(box, lang);
+  box.querySelector('button').onclick = () => box.remove();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { const z = $('.zoom'); if (z) z.remove(); }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('figzoom')) { e.preventDefault(); e.target.click(); }
+});
+
+/* ================= SCREENS ================= */
+const crest = (s = 40) => `<svg width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 L35 7 V19 C35 28 28.5 34.5 20 38 C11.5 34.5 5 28 5 19 V7 Z" fill="#fff" stroke="#1f3a5f" stroke-width="2"/><path d="M11 14 C14 12.5 17.5 12.5 20 14.5 C22.5 12.5 26 12.5 29 14 V26 C26 24.5 22.5 24.5 20 26.5 C17.5 24.5 14 24.5 11 26 Z" fill="none" stroke="#1f3a5f" stroke-width="1.8" stroke-linejoin="round"/><path d="M20 14.5 V26.5" stroke="#1f3a5f" stroke-width="1.8"/></svg>`;
+function brandHTML(lang = 'en') {
+  return `<div class="brand">${crest()}<div><div class="bn">${T.title[chromeLang(lang)]}</div><div class="bs">${esc(S.centre)}</div></div></div>`;
+}
+function stopTimer() { if (tick) { clearInterval(tick); tick = null; } }
+function go(fn, ...args) { stopTimer(); window.scrollTo(0, 0); fn(...args); }
+
+/* ---- lock ---- */
+function scrLock(msg) {
+  setBodyLang('en');
+  app.innerHTML = `<div class="wrap"><div class="sheet lockcard">${brandHTML()}<hr class="rule">
+    <h1 style="font-size:1.35rem">Authorised access only</h1>
+    <p class="muted">This device has not been set up. Enter the access code to unlock the examination papers on this device.</p>
+    <form id="f"><div class="field"><label for="pw">Access code</label>
+      <input class="input" id="pw" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required></div>
+      <div class="err" id="err">${esc(msg || '')}</div>
+      <div class="row end"><button class="btn" id="go" type="submit">Unlock this device</button></div></form>
+    <p class="small muted" style="margin-top:1.4rem">The papers are stored encrypted and open only on devices unlocked with the code.</p></div></div>`;
+  $('#f').onsubmit = async e => {
+    e.preventDefault();
+    const b = $('#go'), err = $('#err'); b.disabled = true; err.textContent = ''; b.textContent = 'Unlocking…';
+    try { await unlockWith($('#pw').value); start(); }
+    catch (x) {
+      b.disabled = false; b.textContent = 'Unlock this device';
+      err.textContent = x && x.message === 'vault-missing' ? 'The paper store could not be loaded. Check the connection and try again.'
+        : x && x.message === 'old-browser' ? 'This browser is too old to open the papers. Please update iPadOS / iOS.'
+        : 'That access code is not correct.';
+    }
+  };
+  setTimeout(() => { const e = $('#pw'); if (e) e.focus(); }, 50);
+}
+
+/* ---- PIN ---- */
+function scrSetPin(change) {
+  setBodyLang('en');
+  app.innerHTML = `<div class="wrap"><div class="sheet lockcard">${brandHTML()}<hr class="rule">
+    <h1 style="font-size:1.35rem">${change ? 'Change the invigilator PIN' : 'Create an invigilator PIN'}</h1>
+    <p class="muted">The PIN opens the invigilator console, where you set papers and read results and answer keys. Keep it from the candidate.</p>
+    <form id="f"><div class="field"><label for="p1">New PIN (4 to 8 digits)</label>
+      <input class="input" id="p1" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" required></div>
+      <div class="field"><label for="p2">Repeat the PIN</label>
+      <input class="input" id="p2" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" required></div>
+      <div class="err" id="err"></div>
+      <div class="row end">${change ? '<button class="btn ghost" type="button" id="cx">Cancel</button>' : ''}<button class="btn" type="submit">Save PIN</button></div></form></div></div>`;
+  if (change) $('#cx').onclick = () => go(scrConsole, 'settings');
+  $('#f').onsubmit = async e => {
+    e.preventDefault();
+    const a = $('#p1').value.trim(), b = $('#p2').value.trim();
+    if (!/^\d{4,8}$/.test(a)) { $('#err').textContent = 'Use 4 to 8 digits.'; return; }
+    if (a !== b) { $('#err').textContent = 'The two PINs are different.'; return; }
+    const salt = b64e(crypto.getRandomValues(new Uint8Array(16)));
+    S.pin = {salt, hash: await pinHash(a, salt)}; save();
+    consoleOpen = true;
+    toast('PIN saved');
+    go(scrConsole, change ? 'settings' : 'set');
+  };
+  setTimeout(() => { const e = $('#p1'); if (e) e.focus(); }, 50);
+}
+function scrPinGate() {
+  setBodyLang('en');
+  app.innerHTML = `<div class="wrap"><div class="sheet lockcard">${brandHTML()}<hr class="rule">
+    <h1 style="font-size:1.35rem">Invigilator</h1>
+    <form id="f"><div class="field"><label for="pin">PIN</label>
+      <input class="input" id="pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" required></div>
+      <div class="err" id="err"></div>
+      <div class="row end"><button class="btn ghost" type="button" id="cx">Cancel</button><button class="btn" type="submit">Open console</button></div></form></div></div>`;
+  $('#cx').onclick = () => go(scrHome);
+  $('#f').onsubmit = async e => {
+    e.preventDefault();
+    const h = await pinHash($('#pin').value.trim(), S.pin.salt);
+    if (h === S.pin.hash) { consoleOpen = true; go(scrConsole, 'set'); }
+    else { $('#err').textContent = 'Incorrect PIN.'; $('#pin').value = ''; $('#pin').focus(); }
+  };
+  setTimeout(() => { const e = $('#pin'); if (e) e.focus(); }, 50);
+}
+
+/* ---- candidate home ---- */
+function scrHome() {
+  consoleOpen = false;
+  const lang = candLang(), cl = chromeLang(lang);
+  setBodyLang(cl);
+  const sit = S.sitting, a = S.assignment, last = S.lastSubmitted;
+  let body;
+  if (sit && paperOf(sit.paperId)) {
+    const p = paperOf(sit.paperId);
+    const done = Object.keys(sit.answers).filter(k => sit.answers[k].length).length;
+    body = `<p class="eyebrow">${T.inProgress[cl]}</p><h2 style="font-size:1.4rem;margin:.3rem 0 .2rem">${esc(paperLabel(p, cl))}</h2>
+      <p class="muted">${T.answered[cl]}: ${done} / ${p.questions.length}${sit.limitMs ? ` · ${T.timeLeft[cl]}: ${mmss(sit.limitMs - sit.elapsedMs)}` : ''}</p>
+      <div class="row" style="margin-top:1rem"><button class="btn" id="res">${T.resume[cl]}</button></div>`;
+  } else if (last && last.show && BYID[last.paperId]) {
+    body = submittedBody(last, cl);
+  } else if (a && paperOf(a.paperId)) {
+    const p = paperOf(a.paperId);
+    body = `<p class="eyebrow">${T.setForYou[cl]}</p><h2 style="font-size:1.4rem;margin:.3rem 0 .2rem">${esc(paperLabel(p, cl))}</h2>
+      <p class="muted">${a.mode === 'practice' ? T.practice[cl] + ' · ' : ''}${durText(a.timeLimitMin, cl)} · ${p.questions.length} ${cl === 'th' ? 'ข้อ' : 'questions'}</p>
+      <div class="row" style="margin-top:1rem"><button class="btn" id="open">${T.open[cl]}</button></div>`;
+  } else {
+    body = `<p style="font-size:1.15rem;font-weight:700;margin:.2rem 0">${T.noPaper[cl]}</p><p class="muted">${T.noPaper2[cl]}</p>`;
+  }
+  app.innerHTML = `<div class="wrap"><div class="sheet">${brandHTML(lang)}<hr class="rule ink">${body}</div>
+    ${storageOK ? '' : '<div class="note warn">This browser is not saving. Answers will be lost if the page is closed. Open the site from the Home Screen icon, not a Private tab.</div>'}
+    <div class="row end"><button class="btn quiet sm" id="cr">${cl === 'th' ? 'เครดิตภาพ' : 'Credits'}</button><button class="btn quiet sm" id="inv">${T.invig[cl]}</button></div></div>`;
+  $('#cr').onclick = () => go(scrCredits, 'home');
+  const r = $('#res'); if (r) r.onclick = () => go(scrQuestion, sit.current || 0);
+  const o = $('#open'); if (o) o.onclick = () => go(scrCover);
+  const rv = $('#rev'); if (rv) rv.onclick = () => go(scrScript, last.resultId, 'candidate');
+  const dn = $('#dn'); if (dn) dn.onclick = () => { S.lastSubmitted = null; save(); go(scrHome); };
+  $('#inv').onclick = () => go(S.pin ? scrPinGate : scrSetPin);
+}
+function submittedBody(last, cl) {
+  const r = S.results.find(x => x.id === last.resultId);
+  if (!r) return '';
+  const p = paperOf(r.paperId);
+  let h = `<p class="eyebrow">${esc(paperLabel(p, cl))}</p><h2 style="font-size:1.5rem;margin:.3rem 0">${T.submitted[cl]}</h2>
+    ${r.auto ? `<p class="note warn">${T.timeUp[cl]}</p>` : ''}
+    <p class="muted">${T.timeUsed[cl]}: ${mmss(r.elapsedMs)}</p>`;
+  if (last.reveal === 'none') h += `<p>${T.willShare[cl]}</p>`;
+  else h += `<p style="margin:1rem 0 .2rem" class="eyebrow">${T.score[cl]}</p><div class="score-big">${r.score} / ${r.total}</div>`;
+  h += `<div class="row" style="margin-top:1.2rem">${last.reveal === 'full' ? `<button class="btn" id="rev">${T.reviewMine[cl]}</button>` : ''}<button class="btn ghost" id="dn">${T.done[cl]}</button></div>`;
+  return h;
+}
+
+/* ---- cover page ---- */
+function scrCover() {
+  const a = S.assignment, p = a && paperOf(a.paperId);
+  if (!p) return go(scrHome);
+  let lang = a.lang;
+  const draw = () => {
+    const cl = chromeLang(lang); setBodyLang(cl);
+    const L = lang === 'both' ? ['en', 'th'] : [cl];
+    const list = arr => L.map((l, j) => `<ul${j ? ' class="sec" lang="th"' : ''}>${arr(l).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('');
+    const own = p.instructions ? L.map((l, j) => `<ul${j ? ' class="sec" lang="th"' : ''}>${(p.instructions[l] || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('') : '';
+    app.innerHTML = `<div class="wrap"><div class="sheet">${brandHTML(lang)}<hr class="rule ink">
+      <div class="cover-head"><div><div class="subj">${T.science[cl]}</div><div class="lvl">${cl === 'th' ? `${T.primary.th} ${p.grade}` : `Primary ${p.grade}`}</div></div>
+        <div><div class="code">${T.paper[cl]} ${esc(p.code)}</div><div class="dur">${a.mode === 'practice' ? T.practice[cl] + ' · ' : ''}${durText(a.timeLimitMin, cl)}</div></div></div>
+      <div class="namebox"><b>${T.candidate[cl]}</b><input id="nm" value="${esc(S.candidate)}" autocomplete="off" aria-label="${T.candidate[cl]}"></div>
+      ${a.allowLangSwitch ? `<div class="row" style="margin:.4rem 0">${langSeg(lang)}</div>` : ''}
+      <div class="cbox"><h3>${T.instr[cl]}</h3>${own}${list(l => GEN_INSTR[l])}</div>
+      <div class="cbox"><h3>${T.info[cl]}</h3>${list(l => GEN_INFO[l](p.questions.length))}</div>
+      <div class="row between" style="margin-top:1.2rem"><button class="btn ghost" id="bk">←</button>
+        <button class="btn" id="go">${a.mode === 'practice' ? T.beginP[cl] : T.begin[cl]}</button></div></div></div>`;
+    bindLangSeg(l => { lang = l; draw(); });
+    $('#bk').onclick = () => go(scrHome);
+    $('#go').onclick = () => {
+      S.candidate = $('#nm').value.trim() || S.candidate;
+      S.sitting = {id: uid(), paperId: p.id, mode: a.mode, lang, startedAt: Date.now(), elapsedMs: 0,
+        limitMs: a.timeLimitMin ? a.timeLimitMin * 60000 : 0, answers: {}, flags: {}, checked: {}, current: 0,
+        reveal: a.reveal, allowLangSwitch: a.allowLangSwitch, candidate: S.candidate};
+      save(); go(scrQuestion, 0);
+    };
+  };
+  draw();
+}
+function langSeg(lang) {
+  return `<div class="seg" role="group" aria-label="Language">${[['en', 'English'], ['th', 'ไทย'], ['both', 'EN + ไทย']].map(([v, l]) =>
+    `<button type="button" data-lang="${v}" aria-pressed="${lang === v}">${l}</button>`).join('')}</div>`;
+}
+function bindLangSeg(cb, root = document) { $$('[data-lang]', root).forEach(b => b.onclick = () => cb(b.dataset.lang)); }
+
+/* ---- exam: one question per screen ---- */
+function scrQuestion(idx) {
+  const sit = S.sitting, p = sit && paperOf(sit.paperId);
+  if (!p) return go(scrHome);
+  idx = Math.max(0, Math.min(p.questions.length - 1, idx));
+  sit.current = idx; save();
+  const q = p.questions[idx], lang = sit.lang, cl = chromeLang(lang);
+  setBodyLang(cl); document.body.dataset.figlang = cl;
+  const sel = sit.answers[q.no] || [];
+  const practice = sit.mode === 'practice', checked = practice && sit.checked[q.no];
+  const nAns = Object.values(sit.answers).filter(a => a.length).length;
+  app.innerHTML = `${examBar(p, sit, idx)}
+  <div class="wrap"><div class="sheet">
+    <div class="q"><div class="qn">${q.no}</div><div class="qc">${bodyHTML(p, q, lang)}
+      ${q.multi ? `<p class="small muted" style="margin:.2rem 0 0">${tx({en: T.selectAll.en, th: T.selectAll.th}, lang)}</p>` : ''}
+      ${optsHTML(p, q, lang, practice ? 'practice' : 'exam', sel, checked)}
+      <div id="fbk">${checked ? feedbackHTML(q, sel, lang) : ''}</div></div><div class="qm">[1]</div></div>
+    <div class="qfoot">
+      <button class="btn ghost sm flagbtn" id="flg" aria-pressed="${!!sit.flags[q.no]}">⚑ ${T.flag[cl]}</button>
+      <div class="row">${practice && !checked ? `<button class="btn ghost" id="chk"${sel.length ? '' : ' disabled'}>${T.check[cl]}</button>` : ''}
+        <button class="btn ghost" id="pv"${idx === 0 ? ' disabled' : ''}>← ${T.prev[cl]}</button>
+        ${idx < p.questions.length - 1 ? `<button class="btn" id="nx">${T.next[cl]} →</button>` : `<button class="btn" id="rv">${practice ? T.finish[cl] : T.reviewSub[cl]} →</button>`}</div>
+    </div></div>
+    <p class="small muted" style="text-align:center">${T.answered[cl]}: <span id="nans">${nAns}</span> / ${p.questions.length}</p></div>`;
+  localizeFigures(app, cl);
+  bindExamBar(p, sit, idx);
+  if (!(practice && checked)) $$('.opt').forEach(b => b.onclick = () => {
+    const k = +b.dataset.o, cur = sit.answers[q.no] || [];
+    const nxt = cur.includes(k) ? cur.filter(x => x !== k) : cur.concat(k).sort((a, b) => a - b);
+    sit.answers[q.no] = nxt; save();
+    b.setAttribute('aria-pressed', String(nxt.includes(k)));
+    const c = $('#chk'); if (c) c.disabled = !nxt.length;
+    updateBarProgress(p, sit);
+  });
+  $('#flg').onclick = e => { sit.flags[q.no] = !sit.flags[q.no]; if (!sit.flags[q.no]) delete sit.flags[q.no]; save(); e.currentTarget.setAttribute('aria-pressed', String(!!sit.flags[q.no])); };
+  const chk = $('#chk'); if (chk) chk.onclick = () => { sit.checked[q.no] = true; save(); go(scrQuestion, idx); };
+  const pv = $('#pv'); if (pv) pv.onclick = () => go(scrQuestion, idx - 1);
+  const nx = $('#nx'); if (nx) nx.onclick = () => go(scrQuestion, idx + 1);
+  const rv = $('#rv'); if (rv) rv.onclick = () => go(scrReview);
+  startTimer(p, sit);
+}
+function feedbackHTML(q, sel, lang) {
+  const cl = chromeLang(lang), ok = sameSet(sel, q.answer);
+  return `<div class="fb ${ok ? 'ok' : 'bad'}"><h4>${ok ? '✓ ' + T.correct[cl] : '✗ ' + T.incorrect[cl]}</h4>
+    <p><b>${T.yours[cl]}:</b> ${optText(sel, cl)}</p>${explainHTML(q, lang)}</div>`;
+}
+function examBar(p, sit, idx) {
+  const lang = sit.lang, cl = chromeLang(lang);
+  const nAns = Object.values(sit.answers).filter(a => a.length).length;
+  return `<div class="xbar"><div class="xbar-in">
+    <span class="pc">${T.paper[cl]} ${esc(p.code)}</span>
+    <span class="prog">${idx == null ? T.reviewSub[cl] : `${T.question[cl]} ${idx + 1} ${T.of[cl]} ${p.questions.length}`}</span>
+    <span class="sp"></span>
+    ${sit.allowLangSwitch ? langSeg(lang) + `<select class="langsel" aria-label="Language">${[['en', 'EN'], ['th', 'ไทย'], ['both', 'EN+ไทย']].map(([v, l]) => `<option value="${v}"${v === lang ? ' selected' : ''}>${l}</option>`).join('')}</select>` : ''}
+    ${sit.limitMs ? `<span class="timer" id="tm" aria-label="${T.timeLeft[cl]}">${mmss(sit.limitMs - sit.elapsedMs)}</span>` : ''}
+    <button class="btn ghost sm" id="nav" aria-label="${T.questions[cl]}">☰<span class="navt"> ${T.questions[cl]}</span></button>
+  </div><div class="pbar"><i id="pb" style="width:${nAns / p.questions.length * 100}%"></i></div></div>`;
+}
+function updateBarProgress(p, sit) {
+  const nAns = Object.values(sit.answers).filter(a => a.length).length;
+  const pb = $('#pb'); if (pb) pb.style.width = (nAns / p.questions.length * 100) + '%';
+  const na = $('#nans'); if (na) na.textContent = nAns;
+}
+function bindExamBar(p, sit, idx) {
+  const setL = l => { sit.lang = l; save(); idx == null ? go(scrReview) : go(scrQuestion, idx); };
+  bindLangSeg(setL, $('.xbar'));
+  const ls = $('.xbar .langsel'); if (ls) ls.onchange = () => setL(ls.value);
+  $('#nav').onclick = () => openNavigator(p, sit, idx);
+}
+function openNavigator(p, sit, idx) {
+  const cl = chromeLang(sit.lang);
+  const sc = document.createElement('div'); sc.className = 'scrim';
+  const d = document.createElement('div'); d.className = 'drawer'; d.setAttribute('role', 'dialog');
+  d.innerHTML = `<div class="row between"><h2>${T.questions[cl]}</h2><button class="btn quiet sm" id="nclose">✕</button></div>
+    <div class="legend"><span><i class="a"></i>${T.answered[cl]}</span><span><i></i>${T.notAns[cl]}</span><span><i class="f"></i>${T.flagged[cl]}</span></div>
+    <div class="navgrid">${p.questions.map((q, i) => {
+      const a = (sit.answers[q.no] || []).length;
+      return `<button class="nq${a ? ' ans' : ''}${sit.flags[q.no] ? ' flg' : ''}${i === idx ? ' cur' : ''}" data-i="${i}" aria-label="${T.question[cl]} ${q.no}">${q.no}</button>`;
+    }).join('')}</div>
+    <button class="btn" id="nrev">${sit.mode === 'practice' ? T.finish[cl] : T.reviewSub[cl]}</button>`;
+  document.body.append(sc, d);
+  const close = () => { sc.remove(); d.remove(); };
+  sc.onclick = close; $('#nclose', d).onclick = close;
+  $$('.nq', d).forEach(b => b.onclick = () => { close(); go(scrQuestion, +b.dataset.i); });
+  $('#nrev', d).onclick = () => { close(); go(scrReview); };
+}
+function startTimer(p, sit) {
+  stopTimer();
+  lastTick = performance.now(); saveCountdown = 5;
+  warned5 = sit.limitMs && sit.limitMs - sit.elapsedMs <= 5 * 60000;
+  const paint = () => {
+    const el = $('#tm'); if (!el || !sit.limitMs) return;
+    const left = sit.limitMs - sit.elapsedMs;
+    el.textContent = mmss(left);
+    el.classList.toggle('low', left <= 10 * 60000 && left > 0);
+    el.classList.toggle('out', left <= 0);
+  };
+  paint();
+  tick = setInterval(() => {
+    const now = performance.now();
+    if (document.visibilityState === 'visible') sit.elapsedMs += Math.min(now - lastTick, 5000);
+    lastTick = now;
+    paint();
+    if (--saveCountdown <= 0) { save(); saveCountdown = 5; }
+    if (sit.limitMs) {
+      const left = sit.limitMs - sit.elapsedMs;
+      if (!warned5 && left <= 5 * 60000) { warned5 = true; toast(T.fiveMin[chromeLang(sit.lang)]); }
+      if (left <= 0) { stopTimer(); submitSitting(true); }
+    }
+  }, 1000);
+}
+document.addEventListener('visibilitychange', () => { lastTick = performance.now(); if (document.visibilityState === 'hidden' && S.sitting) save(); });
+
+/* ---- review before submitting ---- */
+function scrReview() {
+  const sit = S.sitting, p = sit && paperOf(sit.paperId);
+  if (!p) return go(scrHome);
+  const lang = sit.lang, cl = chromeLang(lang); setBodyLang(cl);
+  const ans = p.questions.filter(q => (sit.answers[q.no] || []).length);
+  const un = p.questions.filter(q => !(sit.answers[q.no] || []).length);
+  const fl = p.questions.filter(q => sit.flags[q.no]);
+  const chips = (list, cls) => list.length ? `<div class="navgrid" style="grid-template-columns:repeat(auto-fill,minmax(48px,1fr))">${list.map(q => `<button class="nq ${cls}" data-no="${q.no}">${q.no}</button>`).join('')}</div>` : '<p class="muted">—</p>';
+  app.innerHTML = `${examBar(p, sit, null)}<div class="wrap"><div class="sheet">
+    <h1 style="font-size:1.4rem">${sit.mode === 'practice' ? T.finish[cl] : T.reviewSub[cl]}</h1>
+    <dl class="kv" style="margin:1rem 0"><dt>${T.answered[cl]}</dt><dd>${ans.length} / ${p.questions.length}</dd>
+      <dt>${T.notAns[cl]}</dt><dd>${un.length}</dd><dt>${T.flagged[cl]}</dt><dd>${fl.length}</dd></dl>
+    <h3 style="font-size:1rem;margin-top:1.2rem">${T.notAns[cl]}</h3>${chips(un, '')}
+    <h3 style="font-size:1rem;margin-top:1rem">${T.flagged[cl]}</h3>${chips(fl, 'flg')}
+    <div class="row between" style="margin-top:1.4rem"><button class="btn ghost" id="bk">← ${T.back[cl]}</button>
+      <button class="btn" id="sub">${T.submit[cl]}</button></div></div></div>`;
+  bindExamBar(p, sit, null);
+  $$('[data-no]').forEach(b => b.onclick = () => go(scrQuestion, p.questions.findIndex(q => q.no === +b.dataset.no)));
+  $('#bk').onclick = () => go(scrQuestion, sit.current || 0);
+  $('#sub').onclick = () => modal(`<h2>${T.confirmSub[cl]}</h2><p>${T.confirmTxt[cl]}</p>${un.length ? `<p class="note warn">${T.notAns[cl]}: ${un.length}</p>` : ''}
+    <div class="row end"><button class="btn ghost" id="mc">${T.cancel[cl]}</button><button class="btn" id="mo">${T.submit[cl]}</button></div>`,
+    (m, close) => { $('#mc', m).onclick = close; $('#mo', m).onclick = () => { close(); submitSitting(false); }; });
+  startTimer(p, sit);
+}
+function submitSitting(auto) {
+  const sit = S.sitting; if (!sit) return;
+  const p = paperOf(sit.paperId);
+  const r = {id: sit.id, paperId: sit.paperId, mode: sit.mode, lang: sit.lang, candidate: sit.candidate || S.candidate,
+    startedAt: sit.startedAt, submittedAt: Date.now(), elapsedMs: Math.round(sit.elapsedMs), limitMs: sit.limitMs,
+    answers: sit.answers, flags: sit.flags, checked: sit.checked, auto: !!auto,
+    score: scoreSitting(p, sit.answers), total: p.questions.length};
+  S.results.push(r);
+  S.lastSubmitted = {resultId: r.id, paperId: r.paperId, reveal: sit.reveal, show: true};
+  S.sitting = null; S.assignment = null;   // a set paper is sat once; the invigilator sets it again to repeat
+  save();
+  go(scrHome);
+}
+
+/* ---- marked script (candidate full review, or invigilator) ---- */
+function scrScript(resultId, who, lang0) {
+  const r = S.results.find(x => x.id === resultId), p = r && paperOf(r.paperId);
+  if (!p) return go(who === 'invig' ? scrConsole : scrHome, 'results');
+  let lang = lang0 || (who === 'invig' ? 'en' : r.lang);
+  const cl = chromeLang(lang); setBodyLang(cl); document.body.dataset.figlang = cl;
+  const rows = p.questions.map(q => {
+    const sel = r.answers[q.no] || [], ok = sameSet(sel, q.answer);
+    return `<div class="sheet" id="q${q.no}"><div class="q"><div class="qn">${q.no}</div><div class="qc">${bodyHTML(p, q, lang)}
+      ${optsHTML(p, q, lang, 'script', sel, true)}
+      <div class="fb ${ok ? 'ok' : 'bad'}"><h4>${ok ? '✓ ' + T.correct[cl] : '✗ ' + T.incorrect[cl]}</h4>
+      <p><b>${T.yours[cl]}:</b> ${optText(sel, cl)}</p>${explainHTML(q, lang, {notes: who === 'invig'})}
+      ${who === 'invig' ? `<p class="small muted" style="margin-top:.5rem">${esc(TOPICS[q.topic] ? TOPICS[q.topic].en : q.topic)} · difficulty ${q.difficulty || '–'} / 5</p>` : ''}</div>
+      </div><div class="qm">${ok ? 1 : 0}/1</div></div></div>`;
+  }).join('');
+  app.innerHTML = `<div class="wrap"><div class="sheet">${brandHTML(lang)}<hr class="rule ink">
+    <div class="row between"><div><p class="eyebrow">${T.markedScr[cl]}</p><h1 style="font-size:1.35rem;margin-top:.2rem">${esc(paperLabel(p, cl))}</h1>
+      ${who === 'invig' ? `<p class="small muted">${esc(paperSource(p))} · ${esc(r.candidate || '')} · ${dateText(r.submittedAt)} · ${r.mode === 'practice' ? 'Practice' : 'Examination'}${r.auto ? ' · submitted when time ran out' : ''}</p>` : ''}</div>
+      <div style="text-align:right"><div class="score-big">${r.score} / ${r.total}</div><div class="small muted">${T.timeUsed[cl]} ${mmss(r.elapsedMs)}</div></div></div>
+    <div class="row" style="margin-top:1rem">${langSeg(lang)}<span class="sp" style="flex:1"></span><button class="btn ghost sm" id="bk">← ${who === 'invig' ? 'Console' : T.done[cl]}</button></div>
+    <div class="navgrid" style="grid-template-columns:repeat(auto-fill,minmax(44px,1fr));margin-top:1rem">${p.questions.map(q => `<button class="nq ${sameSet(r.answers[q.no] || [], q.answer) ? 'okq' : 'badq'}" data-j="${q.no}">${q.no}</button>`).join('')}</div>
+    </div>${rows}</div>`;
+  localizeFigures(app, cl);
+  bindLangSeg(l => go(scrScript, resultId, who, l));
+  $$('[data-j]').forEach(b => b.onclick = () => $('#q' + b.dataset.j).scrollIntoView({behavior: 'smooth'}));
+  $('#bk').onclick = () => who === 'invig' ? go(scrConsole, 'results') : go(scrHome);
+}
+
+/* ================= INVIGILATOR CONSOLE ================= */
+let draft = null;   // the paper being set, before it is confirmed
+function scrConsole(tab = 'set') {
+  if (!consoleOpen) return go(scrPinGate);
+  setBodyLang('en'); document.body.dataset.figlang = 'en';
+  const tabs = [['set', 'Set a paper'], ['results', 'Results'], ['papers', 'Papers and keys'], ['settings', 'Settings']];
+  app.innerHTML = `<div class="wrap"><div class="sheet">
+    <div class="ctop">${brandHTML()}<button class="btn ghost sm" id="leave">Candidate view</button></div>
+    <div class="tabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${tab === k}">${l}</button>`).join('')}</div>
+    <div id="tab"></div></div></div>`;
+  $$('[data-tab]').forEach(b => b.onclick = () => go(scrConsole, b.dataset.tab));
+  $('#leave').onclick = () => { consoleOpen = false; go(scrHome); };
+  ({set: tabSet, results: tabResults, papers: tabPapers, settings: tabSettings})[tab]($('#tab'));
+}
+function lastResultFor(pid) { const rs = S.results.filter(r => r.paperId === pid && r.mode === 'exam'); return rs[rs.length - 1]; }
+function tabSet(el) {
+  const a = S.assignment, sit = S.sitting;
+  draft = draft || {paperId: a ? a.paperId : (PAPERS[0] && PAPERS[0].id), mode: 'exam', timeLimitMin: 90, lang: 'both', allowLangSwitch: true, reveal: 'none'};
+  if (a && !draft._init) { Object.assign(draft, a); }
+  draft._init = true;
+  let status;
+  if (sit && paperOf(sit.paperId)) {
+    const p = paperOf(sit.paperId), n = Object.values(sit.answers).filter(x => x.length).length;
+    status = `<div class="status"><b>In progress:</b> ${esc(paperLabel(p))} (${esc(paperSource(p))}) · ${n}/${p.questions.length} answered · ${minsText(sit.elapsedMs)} used${sit.limitMs ? ` of ${minsText(sit.limitMs)}` : ''}
+      <div class="row" style="margin-top:.6rem"><button class="btn danger sm" id="abandon">Abandon this sitting</button><button class="btn ghost sm" id="forcesub">Submit it now</button></div></div>`;
+  } else if (a && paperOf(a.paperId)) {
+    const p = paperOf(a.paperId);
+    status = `<div class="status"><b>Set and waiting:</b> ${esc(paperLabel(p))} (${esc(paperSource(p))}) · ${a.mode === 'practice' ? 'practice' : 'examination'} · ${a.timeLimitMin ? a.timeLimitMin + ' min' : 'untimed'} · ${({en: 'English', th: 'Thai', both: 'English + Thai'})[a.lang]}${a.allowLangSwitch ? ' (switchable)' : ''} · after: ${({none: 'nothing shown', score: 'score only', full: 'full marked script'})[a.reveal]}
+      <div class="row" style="margin-top:.6rem"><button class="btn danger sm" id="clear">Withdraw</button></div></div>`;
+  } else status = `<div class="status idle">No paper is set. The candidate sees “No examination has been set.”</div>`;
+  const groups = [[3, 'Primary 3 · core level (the candidate’s grade)'], [4, 'Primary 4 · extension level (one year ahead; olympiad stretch)']];
+  const segs = (name, opts, val) => `<div class="seg" role="group">${opts.map(([v, l]) => `<button type="button" data-k="${name}" data-v="${v}" aria-pressed="${String(val) === String(v)}">${l}</button>`).join('')}</div>`;
+  el.innerHTML = `${status}
+    <h2 style="font-size:1.15rem;margin-top:1.4rem">Choose a paper</h2>
+    ${groups.map(([g, lab]) => { const ps = PAPERS.filter(p => p.grade === g); if (!ps.length) return '';
+      return `<div class="pgrp"><h3>${lab}</h3><div class="pcards">${ps.map(p => { const lr = lastResultFor(p.id); const nm = p.questions.filter(q => q.answer.length > 1).length;
+        const dif = (p.questions.reduce((s, q) => s + (q.difficulty || 0), 0) / p.questions.length).toFixed(1);
+        return `<button class="pcard" data-p="${p.id}" aria-pressed="${draft.paperId === p.id}"><span class="pcode">${esc(p.code)}</span>
+          <span><span class="pt">${esc(paperSource(p))}</span><span class="pd" style="display:block">${p.questions.length} questions · ${p.timeLimitMin} min · ${nm} with more than one answer · mean difficulty ${dif}/5</span>${strandBar(p)}</span>
+          <span class="pr">${lr ? `Last: <b>${lr.score}/${lr.total}</b><br>${new Date(lr.submittedAt).toLocaleDateString('en-GB', {day: 'numeric', month: 'short'})}` : 'Not sat yet'}</span></button>`; }).join('')}</div></div>`; }).join('')}
+    <div class="legend-strand">${Object.values(STRANDS).map(s => `<span><i style="background:${s.color}"></i>${s.en}</span>`).join('')}</div>
+    <h2 style="font-size:1.15rem;margin-top:1.6rem">Conditions</h2>
+    <div class="optgrid">
+      <div class="field"><span class="flabel">Mode</span>${segs('mode', [['exam', 'Examination'], ['practice', 'Practice']], draft.mode)}<span class="small muted">Practice shows the answer and explanation after each question.</span></div>
+      <div class="field"><span class="flabel">Time allowed</span>${segs('timeLimitMin', [[60, '60'], [75, '75'], [90, '90 min'], [120, '120'], [0, 'Untimed']], draft.timeLimitMin)}</div>
+      <div class="field"><span class="flabel">Language</span>${segs('lang', [['en', 'English'], ['th', 'Thai'], ['both', 'English + Thai']], draft.lang)}</div>
+      <div class="field"><span class="flabel">Candidate may switch language</span>${segs('allowLangSwitch', [[true, 'Yes'], [false, 'No']], draft.allowLangSwitch)}</div>
+      <div class="field"><span class="flabel">After submitting, the candidate sees</span>${segs('reveal', [['none', 'Nothing'], ['score', 'Score'], ['full', 'Marked script']], draft.reveal)}</div>
+      <div class="field"><label for="cand">Candidate name</label><input class="input" id="cand" value="${esc(S.candidate)}" autocomplete="off"></div>
+    </div>
+    <div class="row end" style="margin-top:.6rem"><button class="btn" id="setp"${sit ? ' disabled' : ''}>Set this paper</button></div>
+    ${sit ? '<p class="small muted" style="text-align:right">A sitting is in progress. Abandon or submit it before setting another paper.</p>' : ''}`;
+  $$('.pcard', el).forEach(b => b.onclick = () => { draft.paperId = b.dataset.p; $$('.pcard', el).forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
+  $$('[data-k]', el).forEach(b => b.onclick = () => {
+    const k = b.dataset.k; let v = b.dataset.v;
+    if (k === 'timeLimitMin') v = +v; if (k === 'allowLangSwitch') v = v === 'true';
+    draft[k] = v; $$(`[data-k="${k}"]`, el).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  });
+  const sp = $('#setp', el); if (sp) sp.onclick = () => {
+    S.candidate = $('#cand', el).value.trim();
+    const {paperId, mode, timeLimitMin, lang, allowLangSwitch, reveal} = draft;
+    S.assignment = {paperId, mode, timeLimitMin: timeLimitMin || null, lang, allowLangSwitch, reveal, setAt: Date.now()};
+    S.lastSubmitted = null; save(); draft = null;
+    toast('Paper set. Hand over the device.'); go(scrConsole, 'set');
+  };
+  const cl = $('#clear', el); if (cl) cl.onclick = () => { S.assignment = null; save(); draft = null; go(scrConsole, 'set'); };
+  const ab = $('#abandon', el); if (ab) ab.onclick = () => modal(`<h2>Abandon this sitting?</h2><p>The answers so far are deleted and nothing is recorded.</p>
+    <div class="row end"><button class="btn ghost" id="mc">Keep it</button><button class="btn danger solid" id="mo">Abandon</button></div>`,
+    (m, close) => { $('#mc', m).onclick = close; $('#mo', m).onclick = () => { close(); S.sitting = null; save(); go(scrConsole, 'set'); }; });
+  const fs = $('#forcesub', el); if (fs) fs.onclick = () => { submitSitting(false); consoleOpen = true; go(scrConsole, 'results'); };
+}
+function topicStats(results) {
+  const by = {};
+  for (const r of results) {
+    const p = paperOf(r.paperId); if (!p) continue;
+    for (const q of p.questions) {
+      const t = by[q.topic] = by[q.topic] || {n: 0, ok: 0};
+      t.n++; t.ok += markOf(q, r.answers[q.no] || []);
+    }
+  }
+  return by;
+}
+function tabResults(el) {
+  const rs = S.results.slice().reverse();
+  const exams = S.results.filter(r => r.mode === 'exam' && paperOf(r.paperId));
+  const ts = topicStats(exams);
+  const strands = {};
+  Object.entries(ts).forEach(([k, v]) => { const s = (TOPICS[k] || {strand: 'method'}).strand; strands[s] = strands[s] || {n: 0, ok: 0}; strands[s].n += v.n; strands[s].ok += v.ok; });
+  const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+  el.innerHTML = rs.length ? `
+    <table class="data"><thead><tr><th>Date</th><th>Paper</th><th>Mode</th><th>Score</th><th>Time</th></tr></thead><tbody>
+    ${rs.map(r => { const p = paperOf(r.paperId); return `<tr class="click" data-r="${r.id}"><td>${dateText(r.submittedAt)}</td>
+      <td><b>${p ? esc(p.code) : '?'}</b> <span class="muted small">${p ? esc(paperSource(p)) : esc(r.paperId)}</span></td>
+      <td>${r.mode === 'practice' ? 'Practice' : 'Exam'}${r.auto ? ' ⏱' : ''}</td><td><b>${r.score}/${r.total}</b> <span class="muted small">${pct(r.score, r.total)}%</span></td><td>${mmss(r.elapsedMs)}</td></tr>`; }).join('')}
+    </tbody></table>
+    <p class="small muted">Tap a row for the marked script. ⏱ = submitted automatically when time ran out.</p>
+    <h2 style="font-size:1.15rem;margin-top:1.6rem">Performance profile <span class="muted small" style="font-weight:400">(all examination sittings; TEDET marking, all-or-nothing)</span></h2>
+    ${exams.length ? `<table class="data" style="margin-top:.6rem"><thead><tr><th>Strand</th><th>Correct</th><th style="width:40%"></th></tr></thead><tbody>
+      ${Object.keys(STRANDS).filter(k => strands[k]).map(k => `<tr><td><b>${STRANDS[k].en}</b></td><td>${strands[k].ok}/${strands[k].n} · ${pct(strands[k].ok, strands[k].n)}%</td><td><div class="meter"><i style="width:${pct(strands[k].ok, strands[k].n)}%;background:${STRANDS[k].color}"></i></div></td></tr>`).join('')}
+    </tbody></table>
+    <table class="data" style="margin-top:1rem"><thead><tr><th>Topic</th><th>Correct</th><th style="width:40%"></th></tr></thead><tbody>
+      ${Object.keys(TOPICS).filter(k => ts[k]).sort((a, b) => pct(ts[a].ok, ts[a].n) - pct(ts[b].ok, ts[b].n)).map(k => `<tr><td>${TOPICS[k].en}</td><td>${ts[k].ok}/${ts[k].n} · ${pct(ts[k].ok, ts[k].n)}%</td><td><div class="meter"><i style="width:${pct(ts[k].ok, ts[k].n)}%;background:${STRANDS[TOPICS[k].strand].color}"></i></div></td></tr>`).join('')}
+    </tbody></table><p class="small muted">Weakest topics first: these are the ones to work on next. Every explanation in a marked script ends with a “Going further” note that takes the idea to olympiad depth.</p>` : '<p class="muted">No examination sittings yet.</p>'}
+    <div class="row" style="margin-top:1.4rem"><button class="btn ghost sm" id="exp">Download results backup</button><label class="btn ghost sm" for="imp">Restore from backup</label><input type="file" id="imp" accept="application/json,.json" class="hidden"></div>`
+    : `<p class="muted">No sittings yet. Set a paper, hand over the device, and the marked script appears here.</p>
+    <div class="row"><label class="btn ghost sm" for="imp">Restore from backup</label><input type="file" id="imp" accept="application/json,.json" class="hidden"></div>`;
+  $$('[data-r]', el).forEach(t => t.onclick = () => go(scrScript, t.dataset.r, 'invig'));
+  const ex = $('#exp', el); if (ex) ex.onclick = () => {
+    const blob = new Blob([JSON.stringify({app: 'examCentre', v: 1, savedAt: Date.now(), candidate: S.candidate, results: S.results}, null, 1)], {type: 'application/json'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `exam-results-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  };
+  $('#imp', el).onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const d = JSON.parse(await f.text());
+      if (d.app !== 'examCentre' || !Array.isArray(d.results)) throw 0;
+      const have = new Set(S.results.map(r => r.id)); let n = 0;
+      for (const r of d.results) if (r && r.id && !have.has(r.id)) { S.results.push(r); n++; }
+      S.results.sort((a, b) => a.submittedAt - b.submittedAt); save(); toast(`${n} result${n === 1 ? '' : 's'} restored`); go(scrConsole, 'results');
+    } catch (x) { toast('That file is not a results backup.'); }
+  };
+}
+function tabPapers(el) {
+  el.innerHTML = `<div class="row between"><p class="muted" style="margin:0">Read any paper with its answer key, explanations and olympiad notes, or print it. The candidate never sees this page.</p><button class="btn ghost sm" id="crd">Image credits</button></div>
+    <div class="pcards">${PAPERS.map(p => `<div class="pcard" style="cursor:default"><span class="pcode">${esc(p.code)}</span>
+      <span><span class="pt">${esc(paperSource(p))}</span><span class="pd" style="display:block">${p.questions.length} questions · ${Object.keys(p.figures || {}).length} figures</span>${strandBar(p)}</span>
+      <span class="row" style="justify-content:flex-end"><button class="btn sm" data-view="${p.id}">Answer key</button><button class="btn ghost sm" data-print="${p.id}">Print paper</button><button class="btn ghost sm" data-printk="${p.id}">Print mark scheme</button></span></div>`).join('')}</div>`;
+  $('#crd', el).onclick = () => go(scrCredits, 'console');
+  $$('[data-view]', el).forEach(b => b.onclick = () => go(scrKey, b.dataset.view, 'en'));
+  $$('[data-print]', el).forEach(b => b.onclick = () => printPaper(b.dataset.print, false));
+  $$('[data-printk]', el).forEach(b => b.onclick = () => printPaper(b.dataset.printk, true));
+}
+function scrKey(pid, lang) {
+  if (!consoleOpen) return go(scrPinGate);
+  const p = paperOf(pid); if (!p) return go(scrConsole, 'papers');
+  const cl = chromeLang(lang); setBodyLang(cl); document.body.dataset.figlang = cl;
+  app.innerHTML = `<div class="wrap"><div class="sheet">${brandHTML()}<hr class="rule ink">
+    <div class="row between"><div><p class="eyebrow">Answer key · Paper ${esc(p.code)}</p><h1 style="font-size:1.3rem;margin-top:.2rem">${esc(paperSource(p))}</h1></div>
+      <button class="btn ghost sm" id="bk">← Console</button></div>
+    <div class="row" style="margin-top:.8rem">${langSeg(lang)}</div></div>
+    ${p.questions.map(q => `<div class="sheet"><div class="q"><div class="qn">${q.no}</div><div class="qc">${bodyHTML(p, q, lang)}
+      ${optsHTML(p, q, lang, 'key', [], true)}<div class="fb ok">${explainHTML(q, lang, {notes: true})}
+      <p class="small muted" style="margin-top:.5rem">${esc(TOPICS[q.topic] ? TOPICS[q.topic].en : q.topic)} · difficulty ${q.difficulty || '–'} / 5${q.multi ? ' · worded as more than one answer' : ''}</p></div>
+      </div><div class="qm">[1]</div></div></div>`).join('')}</div>`;
+  localizeFigures(app, cl);
+  bindLangSeg(l => go(scrKey, pid, l));
+  $('#bk').onclick = () => go(scrConsole, 'papers');
+}
+function printPaper(pid, withKey) {
+  const p = paperOf(pid); if (!p) return;
+  modal(`<h2>Print ${withKey ? 'mark scheme' : 'question paper'}</h2><p>Language</p><div class="row">${langSeg('both')}</div>
+    <div class="row end" style="margin-top:1rem"><button class="btn ghost" id="mc">Cancel</button><button class="btn" id="mo">Print</button></div>`, (m, close) => {
+    let lang = 'both';
+    bindLangSeg(l => { lang = l; $$('[data-lang]', m).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l))); }, m);
+    $('#mc', m).onclick = close;
+    $('#mo', m).onclick = () => {
+      close();
+      const cl = chromeLang(lang), pr = $('#print');
+      pr.innerHTML = `<div class="phead"><div class="row between"><div><b style="font-size:16pt;letter-spacing:.06em">${T.science[cl].toUpperCase()}</b><br>${cl === 'th' ? `${T.primary.th} ${p.grade}` : `Primary ${p.grade}`} · ${T.paper[cl]} ${esc(p.code)}${withKey ? ' · Mark scheme' : ''}</div>
+        <div style="text-align:right">${durText(p.timeLimitMin, cl)}<br><span class="small">${esc(paperSource(p))}</span></div></div></div>
+        ${p.questions.map(q => `<div class="pq q"><div class="qn">${q.no}</div><div class="qc">${bodyHTML(p, q, lang)}${optsHTML(p, q, lang, withKey ? 'key' : 'print', [], true)}
+          ${withKey ? `<div class="fb ok">${explainHTML(q, lang)}</div>` : ''}</div><div class="qm">[1]</div></div>`).join('')}`;
+      localizeFigures(pr, cl);
+      setTimeout(() => window.print(), 150);
+    };
+  });
+}
+function tabSettings(el) {
+  el.innerHTML = `
+    <div class="field"><label for="cn">Centre name (shown under the title)</label><input class="input" id="cn" value="${esc(S.centre)}"></div>
+    <div class="field"><label for="cd">Candidate name</label><input class="input" id="cd" value="${esc(S.candidate)}"></div>
+    <div class="row end"><button class="btn sm" id="sv">Save</button></div>
+    <hr class="rule">
+    <div class="row between"><div><b>Invigilator PIN</b><div class="small muted">Change the PIN that opens this console.</div></div><button class="btn ghost sm" id="cp">Change PIN</button></div>
+    <hr class="rule">
+    <div class="row between"><div><b>Lock this device</b><div class="small muted">Forgets the access code here. Results stay; the code is needed to open the papers again.</div></div><button class="btn danger sm" id="lk">Lock device</button></div>
+    <hr class="rule">
+    <div class="row between"><div><b>Erase everything on this device</b><div class="small muted">Deletes results, the PIN, the set paper and the access code. Download a backup first.</div></div><button class="btn danger sm" id="er">Erase</button></div>
+    <hr class="rule">
+    <p class="small muted">Papers: ${PAPERS.length} · Results stored: ${S.results.length} · Storage ${storageOK ? 'working' : '<b style="color:var(--bad)">not saving</b>'}. Progress is kept on this device only. On iPad, open the site from its Home Screen icon so Safari does not clear it after a week away.</p>`;
+  $('#sv', el).onclick = () => { S.centre = $('#cn', el).value.trim() || S.centre; S.candidate = $('#cd', el).value.trim(); save(); toast('Saved'); go(scrConsole, 'settings'); };
+  $('#cp', el).onclick = () => go(scrSetPin, true);
+  $('#lk', el).onclick = () => modal(`<h2>Lock this device?</h2><p>You will need the access code to open the papers again.</p><div class="row end"><button class="btn ghost" id="mc">Cancel</button><button class="btn danger solid" id="mo">Lock</button></div>`,
+    (m, close) => { $('#mc', m).onclick = close; $('#mo', m).onclick = () => { close(); localStorage.removeItem(KKEY); consoleOpen = false; PAPERS = []; BYID = {}; go(scrLock); }; });
+  $('#er', el).onclick = () => modal(`<h2>Erase everything?</h2><p>All results and settings on this device are deleted. This cannot be undone.</p><div class="row end"><button class="btn ghost" id="mc">Cancel</button><button class="btn danger solid" id="mo">Erase</button></div>`,
+    (m, close) => { $('#mc', m).onclick = close; $('#mo', m).onclick = () => { close(); localStorage.removeItem(KEY); localStorage.removeItem(KKEY); S = blank(); consoleOpen = false; PAPERS = []; BYID = {}; go(scrLock); }; });
+}
+
+/* ---- credits: every real photo, as its licence asks ---- */
+function scrCredits(from) {
+  setBodyLang('en');
+  const link = (u, t) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t);
+  const seen = new Set(), rows = [];
+  PAPERS.forEach(p => (p.credits || []).forEach(c => { if (seen.has(c.src)) return; seen.add(c.src); rows.push(c); }));
+  app.innerHTML = `<div class="wrap"><div class="sheet">${brandHTML()}<hr class="rule ink">
+    <div class="row between"><h1 style="font-size:1.3rem">Credits</h1><button class="btn ghost sm" id="bk">← Back</button></div>
+    <p class="muted small">Photographs are used under their licences and were checked by eye against the question they illustrate. Where a photo was cropped or resized, the change is noted; photos under CC BY-SA are shared here under the same licence.</p>
+    ${rows.length ? `<ol class="small" style="padding-left:1.2rem">${rows.map(c => `<li style="margin:.45rem 0">“${esc(c.title)}” by ${esc(c.author || 'unknown')}, ${link(c.licenceUrl, c.licence)}, via ${link(c.page, c.source)}${c.modified && c.modified !== 'none' ? ` (${esc(c.modified)})` : ''}</li>`).join('')}</ol>` : '<p class="muted">No photographs.</p>'}
+    <h2 style="font-size:1rem;margin-top:1.2rem">Diagrams, icons and type</h2>
+    <ul class="small" style="padding-left:1.2rem"><li>Diagrams: redrawn for this site (TimThames), CC BY 4.0.</li>
+      <li>Line icons: ${link('https://tabler.io/icons', 'Tabler Icons')} (MIT licence) and ${link('https://lucide.dev', 'Lucide')} (ISC licence).</li>
+      <li>Thai typeface: Sarabun by Cadson Demak, SIL Open Font Licence 1.1.</li></ul></div></div>`;
+  $('#bk').onclick = () => from === 'console' ? go(scrConsole, 'papers') : go(scrHome);
+}
+
+/* ================= START ================= */
+async function start() {
+  let ok = false;
+  try { ok = await openWithStoredKey(); }
+  catch (e) {
+    if (e && e.message === 'vault-missing') { app.innerHTML = `<div class="wrap"><div class="sheet lockcard">${brandHTML()}<hr class="rule"><p>The papers could not be loaded. Check the internet connection and reload.</p><button class="btn" onclick="location.reload()">Reload</button></div></div>`; return; }
+    localStorage.removeItem(KKEY);   // the store was re-keyed: ask for the code again
+  }
+  if (!ok) return go(scrLock);
+  if (!S.pin) return go(scrSetPin);
+  if (S.sitting && !paperOf(S.sitting.paperId)) { S.sitting = null; save(); }
+  go(scrHome);
+}
+start();
+</script>
+</body>
+</html>

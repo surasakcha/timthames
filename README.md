@@ -12,7 +12,14 @@ Static, zero-build collection of practice apps. Every push to `main` deploys aut
 ├── sw.js                       service worker (offline support)
 ├── vercel.json                 cache + security headers
 ├── icons/                      home-screen and favicon art
+├── tools/
+│   └── build-exam-vault.mjs    builds the encrypted paper store for exam-centre
 └── apps/
+    ├── exam-centre/            UNLISTED (not on the hub). Invigilated science
+    │   ├── index.html          examinations: five TEDET papers (P3 2024/2026,
+    │   ├── vault.json          P4 2023/2024/2026) in Thai and English. The
+    │   ├── img/                papers exist here only encrypted; real photos
+    │   └── fonts/              and their credit records live in img/
     ├── number-friends/
     │   └── index.html          Year 1 maths: counting, adding, taking away,
     │                           the missing number, number pairs to 10
@@ -360,6 +367,76 @@ became "more of its own kind", because a tadpole does not look like a frog.
 Every explanation says why the wrong lines are wrong, not only which line is
 right.
 
+## Science Examinations (exam-centre) — unlisted, locked
+
+A grown-up's tool rather than a child's game: the five TEDET science papers
+(Primary 3: 2567/2024 and 2569/2026; Primary 4: 2566/2023, 2567/2024 and
+2569/2026) as faithful digital papers, in Thai exactly as printed and in a
+close English translation, with a Cambridge-style exam look: a cover page with
+instructions and information boxes, one question per screen with its mark in
+the margin, a question navigator, flags, a countdown, and TEDET's
+all-or-nothing marking (a question with several correct options scores only
+when every correct option, and no wrong one, is chosen).
+
+It is deliberately **not linked from the hub** and carries `noindex`, so a
+paper can be set as a surprise.
+
+**Why the papers are encrypted.** The wording and pictures of a TEDET paper
+belong to its publisher, and this repository and site are public. So the
+papers are never committed in plain text. `apps/exam-centre/vault.json` holds
+them as AES-256-GCM ciphertext (key from the access code by PBKDF2-SHA-256,
+600,000 iterations, over gzipped JSON). The page asks for the access code once
+per device, keeps the derived key in that device's storage, and decrypts in
+memory. Without the code, the URL shows only a lock screen. The plain papers
+live outside the repo, and only the build script is here:
+
+```bash
+EXAM_VAULT_PASS='…' node tools/build-exam-vault.mjs build /path/to/papers
+```
+
+```bash
+node tools/build-exam-vault.mjs check /path/to/papers
+```
+
+```bash
+EXAM_VAULT_PASS='…' node tools/build-exam-vault.mjs decrypt /tmp/papers.json
+```
+
+Rebuilding with the same code keeps the salt, so devices that are already
+unlocked stay unlocked (the service worker serves the old store once, then the
+new one). A new code means every device must be unlocked again.
+
+**Two roles.**
+
+| who | sees |
+| --- | --- |
+| candidate | only the paper an invigilator has set; the cover, the questions, then "Paper submitted". A set paper can be sat once. |
+| invigilator (PIN) | *Set a paper*: choose the paper, mode (examination or practice with feedback after each question), time (60/75/90/120/untimed), language (English, Thai, or English with Thai beneath), whether the candidate may switch language, and what the candidate sees afterwards (nothing, the score, or the full marked script). *Results*: every sitting, its marked script, and a profile by strand and topic, weakest first. *Papers and keys*: every paper with its key, explanation, examiner's notes, and print-ready question papers and mark schemes. *Settings*: PIN, lock the device, backup and restore. |
+
+The candidate sees neutral paper codes (3A, 3B, 4A, 4B, 4C), never the source.
+The Primary 3 papers are the candidate's level; the Primary 4 papers are a
+year ahead, the olympiad stretch. Every explanation ends with a **Going
+further** note that takes the idea to olympiad depth, often with a challenge
+question.
+
+**The answer keys** are worked out from the science (no official key could be
+found) and then solved a second time by a separate, blind solver who never saw
+the first key; every disagreement was settled by reasoning, and the doubtful
+few carry an examiner's note in the console. The 2567 Primary 3 key also
+agrees with the one in Science Champions, all 30 questions.
+
+**The figures.** Where a paper shows a real thing (an animal, a plant, an
+object, a place), the digital paper shows a real photograph from iNaturalist
+(research-grade, CC0/CC BY/CC BY-SA) or Wikimedia Commons, checked by eye and
+credited on the Credits page. Where the drawing itself decides the answer
+(graphs, set-ups, magnets, light paths, Sun–Earth–Moon), it is redrawn as
+clean line art with every number computed from the question. Labels inside
+figures switch language with the paper.
+
+Storage keys: `examCentre.v1` (PIN hash, set paper, sitting in progress,
+results — never thrown away) and `examCentre.key.v1` (this device's vault
+key).
+
 ## Adding a new quiz
 
 1. Create `apps/<folder-name>/index.html` — one self-contained HTML file.
@@ -380,7 +457,7 @@ All apps share one browser origin **and one storage allowance** — about 5 MB
 between the six of them — so keys must be namespaced per app, and a new app
 has to assume the others have already used most of the room. In use today:
 `englishExplorer.v1`, `inventorsLab.v1`, `scienceDetectives.v1`,
-`worldExplorers.v1`, `numberFriends.v1` and `scienceChampions.v1`.
+`worldExplorers.v1`, `numberFriends.v1`, `scienceChampions.v1` and `examCentre.v1` (plus `examCentre.key.v1`, its device key).
 
 Each app keeps **two** keys:
 
