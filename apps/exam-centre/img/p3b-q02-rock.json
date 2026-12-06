@@ -1,0 +1,16 @@
+{
+ "file": "p3b-q02-rock.jpg",
+ "title": "Granite (NMNH 116619-14)",
+ "author": "Smithsonian National Museum of Natural History, Department of Mineral Sciences",
+ "licence": "CC0 1.0",
+ "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "source": "Smithsonian Open Access",
+ "page": "https://collections.si.edu/search/detail/edanmdm:nmnhmineralsciences_1350896",
+ "original": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/nmnh/NMNH-116619-14.jpg",
+ "modified": "cropped (scale and label removed), background extended to fit the frame, resized",
+ "checkedByEye": "2026-12-06",
+ "size": [
+  600,
+  484
+ ]
+}
