@@ -7,10 +7,10 @@
  "source": "Wikimedia Commons",
  "page": "https://commons.wikimedia.org/wiki/File:Pinus_kesiya_tree_(04).jpg",
  "original": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Pinus_kesiya_tree_%2804%29.jpg",
- "modified": "resized",
+ "modified": "cropped, resized",
  "checkedByEye": "2026-12-06",
  "size": [
   600,
-  800
+  600
  ]
 }
