@@ -784,7 +784,6 @@ function scrQuestion(idx) {
   app.innerHTML = `${examBar(p, sit, idx)}
   <div class="wrap"><div class="sheet">
     <div class="q"><div class="qn">${q.no}</div><div class="qc">${bodyHTML(p, q, lang)}
-      ${q.multi ? `<p class="small muted" style="margin:.2rem 0 0">${tx({en: T.selectAll.en, th: T.selectAll.th}, lang)}</p>` : ''}
       ${optsHTML(p, q, lang, practice ? 'practice' : 'exam', sel, checked)}
       <div id="fbk">${checked ? feedbackHTML(q, sel, lang) : ''}</div></div><div class="qm">[1]</div></div>
     <div class="qfoot">
