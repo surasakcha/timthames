@@ -122,7 +122,12 @@ h1,h2,h3{line-height:1.2;margin:0}
 .sec{display:block;color:var(--ink-2);font-size:.9em;margin-top:.15rem;font-family:var(--thai);line-height:1.6}
 .qbox{border:1.5px solid var(--ink);border-radius:3px;padding:.75rem 1rem;margin:.2rem 0 .9rem;font-size:1rem}
 .qtable{border-collapse:collapse;margin:.3rem 0 .9rem;font-size:.95rem;max-width:100%}
-.qtable-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.qtable-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;
+  background:linear-gradient(to right,#fff 30%,rgba(255,255,255,0)) left/2rem 100% no-repeat local,
+  linear-gradient(to left,#fff 30%,rgba(255,255,255,0)) right/2rem 100% no-repeat local,
+  radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.2),transparent) left/.8rem 100% no-repeat scroll,
+  radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.2),transparent) right/.8rem 100% no-repeat scroll}
+@media (max-width:700px){.qtable{font-size:.8rem}.qtable th,.qtable td{padding:.3rem .4rem}}
 .qtable th,.qtable td{border:1.2px solid var(--ink);padding:.4rem .65rem;text-align:center;vertical-align:middle}
 .qtable th{background:var(--tint);font-weight:700}
 .qtable td:first-child{text-align:left}
@@ -960,7 +965,7 @@ function scrConsole(tab = 'set') {
     <div class="tabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${tab === k}">${l}</button>`).join('')}</div>
     <div id="tab"></div></div></div>`;
   $$('[data-tab]').forEach(b => b.onclick = () => go(scrConsole, b.dataset.tab));
-  $('#leave').onclick = () => { consoleOpen = false; go(scrHome); };
+  $('#leave').onclick = () => { consoleOpen = false; clearTimeout(toastTimer); $$('.toast').forEach(t => t.remove()); go(scrHome); };
   ({set: tabSet, results: tabResults, papers: tabPapers, settings: tabSettings})[tab]($('#tab'));
 }
 function lastResultFor(pid) { const rs = S.results.filter(r => r.paperId === pid && r.mode === 'exam'); return rs[rs.length - 1]; }
