@@ -1,16 +1,16 @@
 {
  "file": "p3b-q11-opener.jpg",
- "title": "20091216",
- "author": "Douglas O'Brien",
- "licence": "CC BY-SA 2.0",
- "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
- "source": "Flickr",
- "page": "https://www.flickr.com/photos/95969344@N00/4198738658",
- "original": "https://live.staticflickr.com/2536/4198738658_cdcd84385e_b.jpg",
- "modified": "cropped, resized",
+ "title": "Western Forge Craftsman bottle opener",
+ "author": "J.C. Fields (Typhoon)",
+ "licence": "CC BY-SA 3.0",
+ "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+ "source": "Wikimedia Commons",
+ "page": "https://commons.wikimedia.org/wiki/File:Western_Forge_Craftsman_bottle_opener.jpg",
+ "original": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Western_Forge_Craftsman_bottle_opener.jpg",
+ "modified": "cropped, background extended (mirrored concrete) to fit the frame, resized",
  "checkedByEye": "2026-12-06",
  "size": [
   600,
-  399
+  400
  ]
 }
