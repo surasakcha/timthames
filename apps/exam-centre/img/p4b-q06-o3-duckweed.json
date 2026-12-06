@@ -1,7 +1,7 @@
 {
  "file": "p4b-q06-o3-duckweed.jpg",
  "title": "Lemna minor (Common Duckweed)",
- "author": "no rights reserved",
+ "author": "Peter Gabler (peter_gabler)",
  "licence": "CC0 1.0",
  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
  "source": "iNaturalist",
@@ -12,5 +12,7 @@
  "size": [
   480,
   480
- ]
+ ],
+ "observation": "https://www.inaturalist.org/observations/51938835",
+ "notes": "CC0 (no rights reserved); credited to the observer as a courtesy."
 }

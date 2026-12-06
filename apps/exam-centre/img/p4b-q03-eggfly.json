@@ -1,7 +1,7 @@
 {
  "file": "p4b-q03-eggfly.jpg",
  "title": "Hypolimnas bolina (Great Eggfly)",
- "author": "no rights reserved",
+ "author": "Ink-Kawinwit Kittipalawattanapol (inkkawinwit)",
  "licence": "CC0 1.0",
  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
  "source": "iNaturalist",
@@ -12,5 +12,7 @@
  "size": [
   400,
   300
- ]
+ ],
+ "observation": "https://www.inaturalist.org/observations/220817380",
+ "notes": "CC0 (no rights reserved); credited to the observer as a courtesy."
 }
