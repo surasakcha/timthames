@@ -1,0 +1,17 @@
+{
+ "file": "p4a-q05-pine.jpg",
+ "title": "Pinus pollen 2",
+ "author": "Jon Houseman",
+ "licence": "CC BY-SA 4.0",
+ "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+ "source": "Wikimedia Commons",
+ "page": "https://commons.wikimedia.org/wiki/File:Pinus_pollen_2.jpg",
+ "original": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Pinus_pollen_2.jpg",
+ "modified": "cropped, scaled to a common 2.5 px per µm (field 200 µm), plain background of matching colour added round the photo",
+ "checkedByEye": "2026-12-06",
+ "size": [
+  500,
+  500
+ ],
+ "scaleBasis": "the photo's own 20 µm scale bar (in the labelled version 'Pinus pollen 2 L.jpg', same framing; 125 px at 960 px width)"
+}

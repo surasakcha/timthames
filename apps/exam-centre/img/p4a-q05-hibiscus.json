@@ -1,0 +1,17 @@
+{
+ "file": "p4a-q05-hibiscus.jpg",
+ "title": "Pollen Cell of Hibiscus schizopetalus",
+ "author": "Strellagium",
+ "licence": "CC BY 4.0",
+ "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+ "source": "Wikimedia Commons",
+ "page": "https://commons.wikimedia.org/wiki/File:Pollen_Cell_of_Hibiscus_schizopetalus.png",
+ "original": "https://upload.wikimedia.org/wikipedia/commons/2/24/Pollen_Cell_of_Hibiscus_schizopetalus.png",
+ "modified": "cropped, scaled to a common 2.5 px per µm (field 200 µm)",
+ "checkedByEye": "2026-12-06",
+ "size": [
+  500,
+  500
+ ],
+ "scaleBasis": "no scale bar; grain body diameter taken as 143 µm (midpoint of 135-151 µm reported for Hibiscus schizopetalus, Prosiding Biologi, Universitas Sebelas Maret)"
+}

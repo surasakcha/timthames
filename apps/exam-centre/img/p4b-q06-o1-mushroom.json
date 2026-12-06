@@ -1,0 +1,16 @@
+{
+ "file": "p4b-q06-o1-mushroom.jpg",
+ "title": "Coprinus comatus (Shaggy Mane)",
+ "author": "Tom Norton",
+ "licence": "CC BY 4.0",
+ "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+ "source": "iNaturalist",
+ "page": "https://www.inaturalist.org/photos/93399523",
+ "original": "https://inaturalist-open-data.s3.amazonaws.com/photos/93399523/original.jpeg",
+ "modified": "cropped, resized",
+ "checkedByEye": "2026-12-06",
+ "size": [
+  480,
+  480
+ ]
+}

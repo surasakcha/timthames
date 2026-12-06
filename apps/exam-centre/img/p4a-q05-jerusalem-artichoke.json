@@ -1,0 +1,17 @@
+{
+ "file": "p4a-q05-jerusalem-artichoke.jpg",
+ "title": "Helianthus tuberosus pollen",
+ "author": "Алексей Кабанов",
+ "licence": "CC BY-SA 4.0",
+ "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+ "source": "Wikimedia Commons",
+ "page": "https://commons.wikimedia.org/wiki/File:Helianthus_tuberosus_pollen.jpg",
+ "original": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Helianthus_tuberosus_pollen.jpg",
+ "modified": "cropped, scaled to a common 2.5 px per µm (field 200 µm), plain background of matching colour added round the photo",
+ "checkedByEye": "2026-12-06",
+ "size": [
+  500,
+  500
+ ],
+ "scaleBasis": "no scale bar; grain diameter taken as 28 µm (PalDat, Helianthus tuberosus: hydrated pollen 26-30 µm)"
+}

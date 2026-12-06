@@ -1,0 +1,17 @@
+{
+ "file": "p4a-q05-evening-primrose.jpg",
+ "title": "Oenothera biennis pollen",
+ "author": "Алексей Кабанов",
+ "licence": "CC BY-SA 4.0",
+ "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+ "source": "Wikimedia Commons",
+ "page": "https://commons.wikimedia.org/wiki/File:Oenothera_biennis_pollen.jpg",
+ "original": "https://upload.wikimedia.org/wikipedia/commons/3/33/Oenothera_biennis_pollen.jpg",
+ "modified": "scaled to a common 2.5 px per µm (field 200 µm), plain background of matching colour added round the photo",
+ "checkedByEye": "2026-12-06",
+ "size": [
+  500,
+  500
+ ],
+ "scaleBasis": "no scale bar; grain width taken as 94 µm (APSA collection, Oenothera biennis: mean equatorial size 94.4 µm, range 86.5-110 µm)"
+}

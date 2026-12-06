@@ -1,0 +1,17 @@
+{
+ "file": "p4b-q27-earth.jpg",
+ "title": "NASA Blue Marble 2007 East",
+ "author": "NASA/Goddard Space Flight Center/Reto Stöckli",
+ "licence": "Public domain (NASA)",
+ "licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+ "source": "NASA",
+ "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e002130",
+ "original": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002130/GSFC_20171208_Archive_e002130~orig.jpg",
+ "modified": "resized",
+ "checkedByEye": "2026-12-06",
+ "size": [
+  800,
+  800
+ ],
+ "notes": "Blue Marble composite visualisation (cloud-free mosaic of MODIS data), not a single snapshot."
+}

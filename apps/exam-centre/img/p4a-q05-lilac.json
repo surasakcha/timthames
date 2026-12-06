@@ -1,0 +1,17 @@
+{
+ "file": "p4a-q05-lilac.jpg",
+ "title": "Syringa vulgaris pollen",
+ "author": "Алексей Кабанов",
+ "licence": "CC BY-SA 4.0",
+ "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+ "source": "Wikimedia Commons",
+ "page": "https://commons.wikimedia.org/wiki/File:Syringa_vulgaris_pollen.jpg",
+ "original": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Syringa_vulgaris_pollen.jpg",
+ "modified": "scaled to a common 2.5 px per µm (field 200 µm), plain background of matching colour added round the photo",
+ "checkedByEye": "2026-12-06",
+ "size": [
+  500,
+  500
+ ],
+ "scaleBasis": "no scale bar; grain long axis taken as 30 µm (PalDat, Syringa vulgaris: hydrated pollen 26-30 µm)"
+}
